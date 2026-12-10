@@ -1,247 +1,224 @@
 window.WhatIf = window.WhatIf || {};
 
+/**
+ * Timelines page: three paths from "Today" to day 90. Each path's shape is the
+ * branch's own simulated trajectory for the scenario's first metric, so the
+ * picture shows which timeline rises or falls, not a decorative fork.
+ */
 window.WhatIf.Multiverse = (function() {
-  const COLORS = {
-    trunk: '#E62429',
-    nexus: '#E62429',
-    branchA: '#E62429',
-    branchB: '#38E1FF',
-    branchC: '#A78BFA'
-  };
-
-  const BRANCH_SHAPES = {
-    A: '●',
-    B: '◆',
-    C: '▲'
-  };
+  const COLORS = { A: '#E62429', B: '#38E1FF', C: '#A78BFA' };
+  const SHAPES = { A: '●', B: '◆', C: '▲' };
+  const BRANCHES = ['A', 'B', 'C'];
+  // viewBox geometry
+  const VB = { w: 900, h: 440 };
+  const X0 = 70;           // "Today"
+  const XSPLIT = 190;      // decision point
+  const X90 = 690;         // day 90 (leaves room for end labels)
+  const YTOP = 70, YBOT = 370, YMID = (70 + 370) / 2;
+  let animations = [];
+  let YS = YMID; // y of the decision point for the current render
 
   function init() {
-    if (!window.WhatIf.Scenarios.current()) { window.WhatIf.navigate('analysis'); return; }
-    renderSVG();
-    renderCards();
+    const W = window.WhatIf;
+    const preset = W.Scenarios.current();
+    if (!preset) { W.navigate('analysis'); return; }
+    let results = null;
+    try { results = W.Engine.simulate(W.state.currentPreset, W.state.sliderValues || {}); } catch { /* cards still work */ }
+    const unit = Object.values(preset.kpiLabels || {})[0]?.unit || '';
+    renderSVG(preset, results, unit);
+    renderCards(preset, results, unit);
     attachInteractions();
     triggerAnimation();
   }
 
-  function renderSVG() {
-    const container = document.getElementById('multiverse-svg');
-    if (!container) return;
-    
-    // Clear and build SVG structure
-    container.innerHTML = `
+  function series(results, b) {
+    return results?.branches?.[b]?.timeSeries?.fuelPrice || null;
+  }
+
+  function fmt(value, unit = '') {
+    const n = Math.abs(value) >= 100 ? String(Math.round(value)) : Number(value).toFixed(1);
+    return unit ? (unit === '%' ? `${n}%` : `${n} ${unit}`) : n;
+  }
+
+  // Build a smooth path through the trajectory (sampled every 5 days).
+  function branchPath(values, yOf) {
+    const pts = [[XSPLIT, YS]];
+    for (let day = 5; day <= 90; day += 5) {
+      pts.push([XSPLIT + (X90 - XSPLIT) * day / 90, yOf(values[Math.min(day, values.length - 1)])]);
+    }
+    // Catmull-Rom → cubic Bézier for a smooth, honest curve through every sample.
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return { d, end: pts[pts.length - 1] };
+  }
+
+  function renderSVG(preset, results, unit) {
+    const svg = document.getElementById('multiverse-svg');
+    if (!svg) return;
+    svg.setAttribute('viewBox', `0 0 ${VB.w} ${VB.h}`);
+    const e = window.WhatIf.Scenarios.escapeHTML;
+    const all = BRANCHES.flatMap(b => series(results, b) || []);
+    const min = all.length ? Math.min(...all) : 0, max = all.length ? Math.max(...all) : 1;
+    const span = max - min || 1;
+    // Use the full height; the decision point sits at the shared day-0 value.
+    const yOf = v => YBOT - ((v - min) / span) * (YBOT - YTOP);
+    const start = series(results, 'A')?.[0];
+    YS = start === undefined ? YMID : yOf(start);
+
+    const ticks = [0, 30, 60, 90].map(day => {
+      const x = XSPLIT + (X90 - XSPLIT) * day / 90;
+      return `<line x1="${x}" y1="${YTOP - 20}" x2="${x}" y2="${YBOT + 16}" class="mv-tick"/>
+        <text x="${x}" y="${YBOT + 40}" class="mv-tick-label" text-anchor="middle">Day ${day}</text>`;
+    }).join('');
+
+    const paths = BRANCHES.map(b => {
+      const values = series(results, b);
+      const { d, end } = values ? branchPath(values, yOf) :
+        { d: `M ${XSPLIT} ${YS} L ${X90} ${YMID + (BRANCHES.indexOf(b) - 1) * 110}`, end: [X90, YMID + (BRANCHES.indexOf(b) - 1) * 110] };
+      const last = values ? values[values.length - 1] : null;
+      return { b, d, end, last };
+    });
+    // Keep end labels from overlapping when two branches finish close together.
+    const labelY = paths.map(p => p.end[1]).slice();
+    const order = [0, 1, 2].sort((i, j) => labelY[i] - labelY[j]);
+    for (let k = 1; k < 3; k++) {
+      const prev = labelY[order[k - 1]], cur = order[k];
+      if (labelY[cur] - prev < 40) labelY[cur] = prev + 40;
+    }
+    // ...and keep the stack inside the frame.
+    const overflow = labelY[order[2]] - (YBOT + 10);
+    if (overflow > 0) order.forEach(i => { labelY[i] -= overflow; });
+
+    svg.innerHTML = `
       <defs>
-        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="4" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        <filter id="mv-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
       </defs>
-
-      <!-- Sacred Timeline Trunk -->
-      <path id="path-trunk" d="M 400 40 L 400 180" stroke="${COLORS.trunk}" stroke-width="4" fill="none" class="energy-line" />
-      
-      <!-- Branch Paths -->
-      <path id="path-A" data-branch="A" d="M 400 180 C 400 250, 150 250, 150 420" stroke="${COLORS.branchA}" stroke-width="3" fill="none" class="energy-line branch-path" style="cursor:pointer;" />
-      <path id="path-B" data-branch="B" d="M 400 180 L 400 420" stroke="${COLORS.branchB}" stroke-width="3" fill="none" class="energy-line branch-path" style="cursor:pointer;" />
-      <path id="path-C" data-branch="C" d="M 400 180 C 400 250, 650 250, 650 420" stroke="${COLORS.branchC}" stroke-width="3" fill="none" class="energy-line branch-path" style="cursor:pointer;" />
-      
-      <!-- Nexus Event Origin Point -->
-      <circle id="nexus-point" cx="400" cy="180" r="9" fill="${COLORS.nexus}" filter="url(#glow)" style="transform-origin: 400px 180px;" />
-
-      <!-- Timeline Endpoint Nodes -->
-      <g id="node-A" class="mv-node" data-branch="A" style="transform-origin: 150px 420px; cursor:pointer;">
-        <circle cx="150" cy="420" r="22" fill="#0B1030" stroke="${COLORS.branchA}" stroke-width="2" filter="url(#glow)" />
-        <text x="150" y="420" fill="${COLORS.branchA}" font-size="14" text-anchor="middle" dominant-baseline="central">${BRANCH_SHAPES.A}</text>
-        <text x="150" y="458" fill="#9AA3C7" font-size="13" font-weight="600" text-anchor="middle" font-family="'Inter', sans-serif">Branch A</text>
+      <g class="mv-grid">${ticks}</g>
+      <text x="${X90 + 2}" y="${YTOP - 34}" class="mv-axis-title" text-anchor="end">${e(results?.chartLabel || 'Trajectory')}${unit ? ` (${e(unit)})` : ''}</text>
+      <path id="path-trunk" d="M ${X0} ${YS} L ${XSPLIT} ${YS}" class="mv-trunk"/>
+      <g class="mv-origin">
+        <circle cx="${X0}" cy="${YS}" r="6" class="mv-today-dot"/>
+        <text x="${X0}" y="${YS - 18}" class="mv-today-label" text-anchor="middle">Today</text>
       </g>
-      
-      <g id="node-B" class="mv-node" data-branch="B" style="transform-origin: 400px 420px; cursor:pointer;">
-        <circle cx="400" cy="420" r="22" fill="#0B1030" stroke="${COLORS.branchB}" stroke-width="2" filter="url(#glow)" />
-        <text x="400" y="420" fill="${COLORS.branchB}" font-size="14" text-anchor="middle" dominant-baseline="central">${BRANCH_SHAPES.B}</text>
-        <text x="400" y="458" fill="#9AA3C7" font-size="13" font-weight="600" text-anchor="middle" font-family="'Inter', sans-serif">Branch B</text>
-      </g>
-      
-      <g id="node-C" class="mv-node" data-branch="C" style="transform-origin: 650px 420px; cursor:pointer;">
-        <circle cx="650" cy="420" r="22" fill="#0B1030" stroke="${COLORS.branchC}" stroke-width="2" filter="url(#glow)" />
-        <text x="650" y="420" fill="${COLORS.branchC}" font-size="14" text-anchor="middle" dominant-baseline="central">${BRANCH_SHAPES.C}</text>
-        <text x="650" y="458" fill="#9AA3C7" font-size="13" font-weight="600" text-anchor="middle" font-family="'Inter', sans-serif">Branch C</text>
-      </g>
+      ${paths.map(p => `
+        <g class="mv-branch" data-branch="${p.b}" style="--branch:${COLORS[p.b]}">
+          <path d="${p.d}" class="mv-path-hit" data-branch="${p.b}"/>
+          <path d="${p.d}" class="mv-path-glow" filter="url(#mv-soft)"/>
+          <path id="path-${p.b}" d="${p.d}" class="mv-path branch-path" data-branch="${p.b}"/>
+          <circle class="mv-pulse" r="4" cx="${XSPLIT}" cy="${YS}"/>
+          <g id="node-${p.b}" class="mv-node" data-branch="${p.b}" tabindex="-1">
+            <circle cx="${p.end[0]}" cy="${p.end[1]}" r="9" class="mv-end"/>
+            <text x="${p.end[0] + 18}" y="${labelY[BRANCHES.indexOf(p.b)] - 4}" class="mv-end-name">${SHAPES[p.b]} ${p.b} · ${e(preset.branches[p.b].name)}</text>
+            ${p.last !== null ? `<text x="${p.end[0] + 18}" y="${labelY[BRANCHES.indexOf(p.b)] + 14}" class="mv-end-value">${e(fmt(p.last, unit))} by day 90</text>` : ''}
+          </g>
+        </g>`).join('')}
+      <circle id="nexus-point" cx="${XSPLIT}" cy="${YS}" r="8" class="mv-split"/>
+      <text x="${XSPLIT}" y="${YS > YTOP + 40 ? YS - 18 : YS + 30}" class="mv-split-label" text-anchor="middle">Decision</text>
     `;
   }
 
-  function renderCards() {
+  function renderCards(preset, results, unit) {
     const container = document.getElementById('multiverse-branches');
     if (!container) return;
-    
-    const branchesData = window.WhatIf.Scenarios.current().branches;
     const e = window.WhatIf.Scenarios.escapeHTML;
-
     container.innerHTML = '';
-    ['A', 'B', 'C'].forEach(b => {
-      const data = branchesData[b];
+    BRANCHES.forEach(b => {
+      const data = preset.branches[b];
+      const values = series(results, b);
       const card = document.createElement('button');
       card.type = 'button';
       card.setAttribute('aria-label', `Simulate timeline ${b}: ${data.name}`);
       card.className = 'mv-branch-card';
       card.dataset.branch = b;
-      card.style.border = `1px solid ${COLORS['branch' + b]}`;
-      card.style.padding = '18px';
-      card.style.borderRadius = '10px';
-      card.style.background = 'rgba(11, 16, 48, 0.75)';
-      card.style.cursor = 'pointer';
-      card.style.textAlign = 'left';
-      card.style.fontFamily = 'inherit';
-      card.style.transition = 'all 0.25s cubic-bezier(.2,.8,.2,1)';
-      
+      card.style.setProperty('--branch', COLORS[b]);
       card.innerHTML = `
-        <div class="mv-branch-title" style="color: ${COLORS['branch' + b]}; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem;">
-          <span class="branch-shape shape-${b.toLowerCase()}">${BRANCH_SHAPES[b]}</span> Timeline ${b}: ${e(data.name)}
-        </div>
-        <div class="mv-branch-desc" style="color: #9AA3C7; font-size: 0.85rem; line-height: 1.5;">${e(data.strategy)}</div>
-      `;
-
-      card.addEventListener('mouseenter', () => {
-        card.style.transform = 'translateY(-4px)';
-        card.style.boxShadow = `0 6px 20px ${COLORS['branch' + b]}33`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'translateY(0)';
-        card.style.boxShadow = 'none';
-      });
-
+        <span class="mv-branch-title"><span class="branch-shape shape-${b.toLowerCase()}">${SHAPES[b]}</span> Timeline ${b}: ${e(data.name)}</span>
+        <span class="mv-branch-desc">${e(data.strategy)}</span>
+        ${values ? `<span class="mv-branch-meta">Day 90: ${e(fmt(values[values.length - 1], unit))}</span>` : ''}`;
       container.appendChild(card);
     });
   }
 
   function triggerAnimation() {
+    animations.forEach(a => a.cancel?.());
+    animations = [];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const svg = document.getElementById('multiverse-svg');
+    if (!svg) return;
     const trunk = document.getElementById('path-trunk');
-    const nexus = document.getElementById('nexus-point');
-    const branches = ['A', 'B', 'C'].map(b => document.getElementById(`path-${b}`));
-    const nodes = ['A', 'B', 'C'].map(b => document.getElementById(`node-${b}`));
-
-    if (trunk) preparePathForAnim(trunk);
-    branches.forEach(b => { if (b) preparePathForAnim(b); });
-    if (nexus) nexus.style.transform = 'scale(0)';
-    nodes.forEach(n => { if (n) n.style.transform = 'scale(0)'; });
-
-    let delay = 100;
-
-    // 1. Trunk
-    if (trunk) {
-      animatePath(trunk, delay, 500);
-      delay += 500;
-    }
-
-    // 2. Nexus point appearance
-    if (nexus) {
-      setTimeout(() => {
-        nexus.animate([
-          { transform: 'scale(0)' },
-          { transform: 'scale(1.3)' },
-          { transform: 'scale(1)' }
-        ], { duration: 300, fill: 'forwards', easing: 'ease-out' });
-      }, delay);
-      delay += 300;
-    }
-
-    // 3. Branches spread
-    branches.forEach(b => {
-      if (b) animatePath(b, delay, 800);
+    const draw = (path, delay, duration) => {
+      if (!path?.getTotalLength) return;
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = `${len}`;
+      if (reduce) { path.style.strokeDashoffset = '0'; return; }
+      path.style.strokeDashoffset = `${len}`;
+      const anim = path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+        { duration, delay, fill: 'forwards', easing: 'cubic-bezier(.45,0,.2,1)' });
+      animations.push(anim);
+    };
+    draw(trunk, 0, 450);
+    svg.querySelectorAll('.mv-branch').forEach((group, i) => {
+      const path = group.querySelector('.mv-path');
+      const glow = group.querySelector('.mv-path-glow');
+      const node = group.querySelector('.mv-node');
+      const pulse = group.querySelector('.mv-pulse');
+      const delay = 520 + i * 90, duration = 1400;
+      draw(path, delay, duration);
+      draw(glow, delay, duration);
+      if (reduce) { node.style.opacity = '1'; pulse.style.opacity = '0'; return; }
+      node.style.opacity = '0';
+      animations.push(node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + duration - 150, fill: 'forwards' }));
+      // A point of light rides each path as it draws, then rests at the end.
+      const len = path.getTotalLength();
+      const t0 = performance.now() + delay;
+      const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+      const step = now => {
+        if (!pulse.isConnected) return;
+        const t = Math.min(1, Math.max(0, (now - t0) / duration));
+        const pt = path.getPointAtLength(len * ease(t));
+        pulse.setAttribute('cx', pt.x); pulse.setAttribute('cy', pt.y);
+        pulse.style.opacity = t > 0 && t < 1 ? '1' : '0';
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     });
-    delay += 800;
-
-    // 4. Branch nodes appear
-    nodes.forEach(n => {
-      if (n) {
-        setTimeout(() => {
-          const anim = n.animate([
-            { transform: 'scale(0)' },
-            { transform: 'scale(1.15)' },
-            { transform: 'scale(1)' }
-          ], { duration: 400, fill: 'forwards', easing: 'ease-out' });
-          
-          anim.onfinish = () => n.classList.add('node-pulse');
-        }, delay);
-      }
-    });
-  }
-
-  function preparePathForAnim(path) {
-    if (!path.getTotalLength) return;
-    const len = path.getTotalLength();
-    path.style.strokeDasharray = len;
-    path.style.strokeDashoffset = len;
-  }
-
-  function animatePath(path, delay, duration) {
-    if (!path.getTotalLength) return;
-    const len = path.getTotalLength();
-    setTimeout(() => {
-      path.animate([
-        { strokeDashoffset: len },
-        { strokeDashoffset: 0 }
-      ], {
-        duration: duration,
-        fill: 'forwards',
-        easing: 'ease-in-out'
-      });
-      path.style.strokeDashoffset = '0';
-    }, delay);
   }
 
   function attachInteractions() {
-    const selectBranch = (branchId) => {
-      if (window.WhatIf?.state) {
-        window.WhatIf.state.activeBranch = branchId;
-      }
-      
-      // Highlight selected branch in SVG
-      ['A', 'B', 'C'].forEach(b => {
-        const path = document.getElementById(`path-${b}`);
-        if (path) {
-          path.style.strokeWidth = (b === branchId) ? '5' : '2';
-          path.style.opacity = (b === branchId) ? '1' : '0.4';
-        }
-      });
-      
-      // Auto-navigate to simulation
-      if (typeof window.WhatIf?.navigate === 'function') {
-        window.WhatIf.navigate('simulate');
-      }
-    };
-
-    // Node Clicks
-    ['A', 'B', 'C'].forEach(b => {
-      const node = document.getElementById(`node-${b}`);
-      if (node) {
-        node.onclick = () => selectBranch(b);
-      }
-      const path = document.getElementById(`path-${b}`);
-      if (path) {
-        path.onclick = () => selectBranch(b);
-      }
-    });
-
-    // Card Clicks
+    const svg = document.getElementById('multiverse-svg');
+    const container = document.getElementById('multiverse-container');
     const cards = document.querySelectorAll('.mv-branch-card');
-    cards.forEach(c => {
-      c.onclick = () => {
-        selectBranch(c.dataset.branch);
-      };
+    const focus = branch => {
+      container?.classList.toggle('mv-focusing', Boolean(branch));
+      svg?.querySelectorAll('.mv-branch').forEach(g => g.classList.toggle('mv-focus', g.dataset.branch === branch));
+      cards.forEach(c => c.classList.toggle('mv-focus', c.dataset.branch === branch));
+    };
+    const select = branch => {
+      if (window.WhatIf?.state) window.WhatIf.state.activeBranch = branch;
+      window.WhatIf.navigate?.('simulate');
+    };
+    svg?.querySelectorAll('.mv-branch').forEach(g => {
+      g.addEventListener('mouseenter', () => focus(g.dataset.branch));
+      g.addEventListener('mouseleave', () => focus(null));
+      g.addEventListener('click', () => select(g.dataset.branch));
     });
-    
-    // Simulate all button
+    cards.forEach(c => {
+      c.addEventListener('mouseenter', () => focus(c.dataset.branch));
+      c.addEventListener('mouseleave', () => focus(null));
+      c.addEventListener('focus', () => focus(c.dataset.branch));
+      c.addEventListener('blur', () => focus(null));
+      c.addEventListener('click', () => select(c.dataset.branch));
+    });
     const btnSimulateAll = document.getElementById('btn-simulate-all');
     if (btnSimulateAll) {
       btnSimulateAll.onclick = () => {
-        if (window.WhatIf?.state) {
-          window.WhatIf.state.activeBranch = 'all';
-        }
-        if (typeof window.WhatIf?.navigate === 'function') {
-          window.WhatIf.navigate('simulate');
-        }
+        if (window.WhatIf?.state) window.WhatIf.state.activeBranch = 'all';
+        window.WhatIf.navigate?.('simulate');
       };
     }
   }
