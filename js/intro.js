@@ -487,9 +487,9 @@
     /* ── 0:00–0:02 — Darkness & atmosphere ── */
     // Continuous slow camera push forward
     tl.to(cameraRig, {
-      z: 400,
-      duration: T.NEBULA_START,
-      ease: 'none',
+      z: 800, // past ~900 (the stage perspective) cards fly behind the camera and blow up
+      duration: T.NEBULA_START + 3.2,
+      ease: 'power2.inOut', // one continuous move: no speed jump when the nebula starts
     }, 0);
 
     /* ── 0:02–0:04 — First Flashcard Appears ("What is an FPGA?") ── */
@@ -564,13 +564,6 @@
     }, T.TRIAD_START + 0.7);
 
     /* ── 0:06–0:09 — Large Flashcard Environment / Camera Flight ── */
-    tl.to(cameraRig, {
-      z: 1400,
-      y: -40,
-      duration: 3.2,
-      ease: 'power1.inOut',
-    }, T.NEBULA_START);
-
     tl.to('.nebula-card', {
       opacity: 0.9,
       duration: 0.8,
