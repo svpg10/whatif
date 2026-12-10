@@ -743,6 +743,8 @@
 
   function onSequenceFinished() {
     const replay = document.getElementById('intro-replay');
+    const skip = document.getElementById('intro-skip');
+    if (skip) skip.style.display = 'none'; // replay takes the same corner; the CTA now enters the app
     if (replay) {
       replay.style.display = 'flex';
       gsap.fromTo(replay, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35 });
