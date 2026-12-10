@@ -2,15 +2,15 @@ window.WhatIf = window.WhatIf || {};
 
 // Page breadcrumbs mapping for active location indicator
 const PAGE_TITLES = {
-  'home': '// HOME',
-  'history': '// CHAT HISTORY',
-  'how': '// HOW IT WORKS',
-  'model': '// ABOUT THE MODEL',
-  'about': '// ABOUT WHAT IF?',
-  'analysis': '// WATCHER ANALYSIS',
-  'multiverse': '// MULTIVERSE BRANCHES',
-  'simulate': '// SIMULATION DASHBOARD',
-  'compare': '// COMPARE & DECIDE'
+  'home': 'Home',
+  'history': 'History',
+  'how': 'How it works',
+  'model': 'About the model',
+  'about': 'About',
+  'analysis': 'Assumptions',
+  'multiverse': 'Timelines',
+  'simulate': 'Simulation',
+  'compare': 'Compare'
 };
 
 let isNavigating = false;
@@ -54,7 +54,7 @@ window.WhatIf.navigate = function(pageName, options = {}) {
   // Update Breadcrumb Pill in Navbar
   const activePill = document.getElementById('nav-active-pill');
   if (activePill) {
-    activePill.textContent = PAGE_TITLES[pageName] || `// ${pageName.toUpperCase()}`;
+    activePill.textContent = PAGE_TITLES[pageName] || pageName;
   }
 
   // Update drawer nav items active class
