@@ -267,3 +267,8 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
 #app :is(.btn-primary,.branch-tab.active,.chip.selected) { box-shadow: none !important; }
 #app .btn-primary:hover { transform: none; filter: brightness(1.1); }
 #app .mv-branch-card:hover, #app .scenario-card:hover { transform: none !important; }
+
+/* sentence case instead of wide-tracked capitals */
+#app :is(.kpi-label,.sector-tag,.home-eyebrow,.scenario-metric,.scenario-arrow,.deck-badge,.disclosures-badge,.branch-name,
+  .mv-branch-title,.detail-title,.detail-section h4,.detail-label,.compare-table th,.analysis-label,.history-kicker,
+  .step-dt-badge,.dt-box-title,.priority-label,.slider-label,.branch-tab) { text-transform: none !important; letter-spacing: normal !important; }
