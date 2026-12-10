@@ -18,9 +18,9 @@ window.WhatIf.Charts = (function() {
   };
 
   const BRANCH_NAMES = {
-    A: 'Branch A',
-    B: 'Branch B',
-    C: 'Branch C'
+    A: 'Timeline A',
+    B: 'Timeline B',
+    C: 'Timeline C'
   };
 
   const activeAnimations = new Map();
