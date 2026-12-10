@@ -173,7 +173,7 @@
     if (systemIdEl) systemIdEl.textContent = sysId;
 
     const entries = getAllEntries();
-    if (systemCountEl) systemCountEl.textContent = `${entries.length} SESSIONS ${memoryOnly ? 'IN MEMORY (STORAGE UNAVAILABLE)' : 'SAVED'}`;
+    if (systemCountEl) systemCountEl.textContent = `${entries.length} ${entries.length === 1 ? 'decision' : 'decisions'} ${memoryOnly ? 'in memory only (storage unavailable)' : 'saved'}`;
 
     if (!container) return;
 
