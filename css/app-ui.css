@@ -227,3 +227,7 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
 .nav-hamburger-btn:hover { transform: none !important; box-shadow: none !important; }
 .footer-link, .legal-footer-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
 .nav-active-pill { text-transform: none; letter-spacing: normal; }
+
+/* Sentence case for menu and history labels (the shared stylesheet uppercases them). */
+.drawer-item-title, .nav-drawer-title, .history-feed-title, .history-sector-badge,
+.history-prompt-label, .outcome-label, .verdict-tag, .history-memory-tag, .sys-rec-title { text-transform: none; letter-spacing: normal; }
