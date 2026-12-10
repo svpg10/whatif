@@ -234,3 +234,23 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
 
 /* Fixed chart height: the canvas otherwise keeps a 2:1 ratio and gets cramped on phones. */
 #page-simulate #line-chart { height: clamp(240px, 32vw, 350px); }
+
+/* ===== Component boundaries (app pages only; the intro keeps its own look) =====
+   One neutral edge for every box so components read as components, and no coloured
+   glows competing with the content. Branch colours stay only where they mean a timeline. */
+#app {
+  --edge: rgba(226, 232, 240, 0.13);
+  --edge-strong: rgba(226, 232, 240, 0.24);
+  --surface-raised: #151826;
+}
+#app :is(.info-glow-box,.home-introduction,.decision-composer,.scenario-card,.home-disclosures-bar,.card,.analysis-col,
+  .branch-card,.slider-wrap,.priority-slider-wrap,.kpi-card,.chart-container,.watcher-panel,.verdict-card,.compare-table-wrap,
+  .compare-branch-detail,.mv-branch-card,.history-card,.system-recognition-box,.history-empty-state,.ui-decision-context,
+  .pipeline-step,.dt-step,.dt-framework-box,.disclaimer-card,.assumption-item,.multiverse-container,.ui-flow,.branch-tabs) {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--edge) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+#app :is(.scenario-card,.mv-branch-card,.history-card,.compare-branch-detail,.kpi-card,.chart-container):hover { border-color: var(--edge-strong) !important; }
+#app .scenario-card.selected { border-color: var(--timeline-cyan) !important; }
