@@ -11,9 +11,10 @@
   if (typeof module !== 'undefined' && module.exports) { module.exports = { maskSVG }; return; }
 
   const W = window.WhatIf;
-  const SURFACES = '.info-glow-box,.home-introduction,.decision-composer,.home-journey,.scenario-card,.nexus-input-wrap,.home-disclosures-bar,.card,.analysis-col,.branch-card,.slider-wrap,.priority-slider-wrap,.kpi-card,.chart-container,.watcher-panel,.verdict-card,.compare-table-wrap,.compare-branch-detail,.mv-branch-card,.history-card,.system-recognition-box,.history-empty-state,.ui-decision-context,.pipeline-step,.dt-step';
-  const PANELS = SURFACES + ',.assumption-item,.ui-flow,.ui-scroll-hint,.how-page,.about-page,.model-page';
-  const TEXT = 'h1,h2,h3,p,li,button,a,input,textarea,select,summary';
+  const SURFACES = '.info-glow-box,.home-introduction,.decision-composer,.home-journey,.scenario-card,.nexus-input-wrap,.home-disclosures-bar,.card,.analysis-col,.branch-card,.slider-wrap,.priority-slider-wrap,.kpi-card,.chart-container,.watcher-panel,.verdict-card,.compare-table-wrap,.compare-branch-detail,.mv-branch-card,.history-card,.system-recognition-box,.history-empty-state,.ui-decision-context,.pipeline-step,.dt-step,.ui-flow,.branch-tabs,.multiverse-container';
+  // Only boxes with a visible edge hide the background light. Shielding bare text or
+  // whole pages made the light vanish in invisible rectangles.
+  const PANELS = SURFACES + ',.assumption-item';
   const OVERLAY_BOXES = '.consent-panel,#assumptions-drawer .drawer-content,#nav-drawer .nav-drawer-panel,#nav-drawer .drawer-system-card';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer = matchMedia('(hover: none), (pointer: coarse)');
@@ -80,7 +81,7 @@
       }
     });
     const boxes = [];
-    for (const element of activePage.querySelectorAll(`${PANELS},${TEXT}`)) {
+    for (const element of activePage.querySelectorAll(PANELS)) {
       // A whole card is already shielded; don't measure every line inside it.
       if (element.parentElement?.closest(PANELS)) continue;
       const rect = element.getBoundingClientRect();
@@ -197,7 +198,7 @@
       box.style.setProperty('--box-glow-y', `${event.clientY - rect.top}px`);
       box.style.setProperty('--box-glow-opacity', '1');
     } else clearBoxGlow();
-    const quiet = Boolean(event.target.closest?.(`${PANELS},${TEXT},#navbar,[role="dialog"]`));
+    const quiet = Boolean(event.target.closest?.(`${PANELS},#navbar,[role="dialog"]`));
     if (quiet !== pointerInContent) {
       pointerInContent = quiet;
       // Do not wait for a new layout/mask before hiding light on reading surfaces.
