@@ -172,15 +172,6 @@
     if (systemCountEl) systemCountEl.textContent = `${entries.length} SESSIONS ${memoryOnly ? 'IN MEMORY (STORAGE UNAVAILABLE)' : 'SAVED'}`;
 
     if (!container) return;
-    const page = document.getElementById('page-history');
-    if (page) {
-      page.querySelector('.history-subheading').textContent = 'Your last 50 simulation records are stored in this browser profile when storage is available. This is a random browser ID, not hardware recognition or an account. Custom questions are also sent to Google Gemini.';
-      page.querySelector('.sys-rec-title').textContent = 'LOCAL BROWSER HISTORY';
-      const items = page.querySelectorAll('.sys-rec-item');
-      items[1].querySelector('.rec-val').textContent = 'SHARED WITH THIS BROWSER PROFILE';
-      items[3].querySelector('.rec-label').textContent = 'CUSTOM QUESTION PROCESSING';
-      items[3].querySelector('.rec-val').textContent = 'GOOGLE GEMINI VIA SERVER';
-    }
 
     if (entries.length === 0) {
       container.innerHTML = `
