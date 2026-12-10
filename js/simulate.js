@@ -139,8 +139,8 @@ window.WhatIf.Simulate = {
     const watcherEl = document.getElementById('watcher-text');
 
     if (branch === 'all') {
-      if (titleEl) titleEl.textContent = 'All Timelines Compared';
-      if (watcherEl) watcherEl.textContent = 'All three illustrative trajectories are shown. The metric cards below summarize Timeline B; select A, B, or C to inspect that timeline.';
+      if (titleEl) titleEl.textContent = 'All timelines compared';
+      if (watcherEl) watcherEl.textContent = 'All three illustrative trajectories are shown. The metric cards below show Timeline B. Select A, B or C to see that timeline.';
       
       // Update KPIs to show summary or primary branch B
       const repData = results.branches.B;
