@@ -180,10 +180,9 @@
     if (entries.length === 0) {
       container.innerHTML = `
         <div class="history-empty-state">
-          <div class="empty-icon">📜</div>
-          <h3>System Memory Is Empty</h3>
-          <p>No previous simulation chats or timeline branches recorded on this terminal yet.</p>
-          <button class="btn-primary" data-nav="home">Start First Simulation ▸</button>
+          <h3>No saved decisions yet</h3>
+          <p>Decisions you simulate are saved here, in this browser only.</p>
+          <button class="btn-primary" data-nav="home">Start a decision</button>
         </div>
       `;
       // Wire button
