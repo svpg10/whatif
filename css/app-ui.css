@@ -220,3 +220,10 @@ body[data-ui-page] #nexus-cursor-canvas { z-index: 0 !important; }
 #page-simulate .chart-panel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
 #page-simulate .watcher-text { font-style: normal; }
 @media (max-width: 900px) { #page-simulate .chart-panel { grid-template-columns: 1fr; } }
+
+/* Shared controls: visible slider track, 44px tap targets, calmer menu button. */
+input[type="range"] { background: rgba(226, 232, 240, 0.18); }
+.nav-hamburger-btn { width: 44px !important; min-width: 44px !important; height: 44px !important; box-shadow: none !important; }
+.nav-hamburger-btn:hover { transform: none !important; box-shadow: none !important; }
+.footer-link, .legal-footer-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+.nav-active-pill { text-transform: none; letter-spacing: normal; }
