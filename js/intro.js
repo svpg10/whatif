@@ -398,7 +398,11 @@
 
     const lightSweep = document.createElement('div');
     lightSweep.className = 'intro-light-sweep';
-    logoWrap.appendChild(lightSweep);
+    // Own clip box so the sweep stays on the logo while the glow can still spill out.
+    const sweepClip = document.createElement('div');
+    sweepClip.style.cssText = 'position:absolute; inset:0; overflow:hidden; pointer-events:none;';
+    sweepClip.appendChild(lightSweep);
+    logoWrap.appendChild(sweepClip);
 
     overlay.appendChild(logoWrap);
 
