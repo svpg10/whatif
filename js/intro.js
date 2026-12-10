@@ -755,6 +755,7 @@
     if (animFrameId) cancelAnimationFrame(animFrameId);
     if (mainTimeline) mainTimeline.kill();
     stopAllAudio();
+    document.documentElement?.style.removeProperty('overflow');
     document.getElementById('intro-gate')?.remove();
     try { sessionStorage.setItem('whatif-intro-played', 'true'); } catch { /* App works without storage. */ }
     if (window.location.pathname.endsWith('landing.html')) {
@@ -956,6 +957,7 @@
       overlay.innerHTML = '';
       overlay.style.display = 'flex';
     }
+    document.documentElement?.style.setProperty('overflow', 'hidden');
     const app = document.getElementById('app');
     if (app) app.inert = true;
 
