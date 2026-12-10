@@ -186,6 +186,8 @@
   function setupAtmosphericCanvas(canvas) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    // Deep cosmic gradient: static, so paint it once as CSS rather than every frame.
+    canvas.style.background = 'radial-gradient(circle at 50% 50%, rgba(16,20,36,0.45) 0%, rgba(10,11,20,0.6) 42%, rgba(3,3,7,0.95) 70%)';
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -211,17 +213,6 @@
 
     function renderAtmosphere() {
       ctx.clearRect(0, 0, width, height);
-
-      // Deep cosmic gradient
-      const grad = ctx.createRadialGradient(
-        width * 0.5, height * 0.5, 0,
-        width * 0.5, height * 0.5, width * 0.7
-      );
-      grad.addColorStop(0, 'rgba(16, 20, 36, 0.45)');
-      grad.addColorStop(0.6, 'rgba(10, 11, 20, 0.6)');
-      grad.addColorStop(1, 'rgba(3, 3, 7, 0.95)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
 
       // Atmospheric fog drift
       fogTime += 0.004;
