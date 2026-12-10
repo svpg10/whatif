@@ -1437,7 +1437,6 @@ input[type="range"]::-moz-range-thumb {
   backface-visibility: hidden;
   will-change: transform, opacity;
   pointer-events: none;
-  backdrop-filter: blur(8px);
 }
 
 /* Subtle corner indicators */
