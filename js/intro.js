@@ -581,6 +581,7 @@
     tl.to('.nebula-card', {
       x: 0,
       y: 0,
+      z: -500,
       rotateX: 0,
       rotateY: 0,
       scale: 0.5,
