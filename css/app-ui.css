@@ -231,3 +231,6 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
 /* Sentence case for menu and history labels (the shared stylesheet uppercases them). */
 .drawer-item-title, .nav-drawer-title, .history-feed-title, .history-sector-badge,
 .history-prompt-label, .outcome-label, .verdict-tag, .history-memory-tag, .sys-rec-title { text-transform: none; letter-spacing: normal; }
+
+/* Fixed chart height: the canvas otherwise keeps a 2:1 ratio and gets cramped on phones. */
+#page-simulate #line-chart { height: clamp(240px, 32vw, 350px); }
