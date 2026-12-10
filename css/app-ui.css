@@ -212,3 +212,11 @@ body[data-ui-page] #nexus-cursor-canvas { z-index: 0 !important; }
   .ui-box-light { display: none; }
 }
 @media print { .nav-quick-links,.skip-to-app { display: none; } }
+
+/* Simulate: numbers in one row above the charts; the line chart leads, radar is secondary. */
+#page-simulate .dashboard-grid { grid-template-columns: 1fr; }
+#page-simulate .kpi-panel { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+#page-simulate .kpi-value { text-shadow: none; font-variant-numeric: tabular-nums; }
+#page-simulate .chart-panel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+#page-simulate .watcher-text { font-style: normal; }
+@media (max-width: 900px) { #page-simulate .chart-panel { grid-template-columns: 1fr; } }
