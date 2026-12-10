@@ -106,7 +106,7 @@ window.WhatIf.Analysis = {
       const branch = preset.branches[key];
       const card = document.createElement('div');
       card.className = `branch-card branch-card-${key.toLowerCase()}`;
-      card.innerHTML = `<div class="branch-name">${branch.shape} Branch ${key}: ${e(branch.name)}</div><div class="branch-strategy">${e(branch.strategy)}</div>`;
+      card.innerHTML = `<div class="branch-name">${branch.shape} Timeline ${key}: ${e(branch.name)}</div><div class="branch-strategy">${e(branch.strategy)}</div>`;
       cards.appendChild(card);
     }
     const grid = document.getElementById('sliders-grid');
