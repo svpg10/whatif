@@ -261,3 +261,9 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
 #app .watcher-panel { border-left: 3px solid var(--marvel-red) !important; }
 #app .verdict-card { border-left: 3px solid var(--marvel-red) !important; }
 .consent-panel { border: 1px solid rgba(226, 232, 240, 0.16) !important; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6) !important; }
+
+/* no glowing text or buttons */
+#app :is(h1,h2,h3,.text-gold,.text-cyan,.text-violet,.kpi-value,.priority-value,.slider-value,.sector-shape,.verdict-title,.btn-primary) { text-shadow: none !important; }
+#app :is(.btn-primary,.branch-tab.active,.chip.selected) { box-shadow: none !important; }
+#app .btn-primary:hover { transform: none; filter: brightness(1.1); }
+#app .mv-branch-card:hover, #app .scenario-card:hover { transform: none !important; }
