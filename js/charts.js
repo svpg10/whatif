@@ -202,8 +202,9 @@ window.WhatIf.Charts = (function() {
     // X-axis labels (Day 0, 15, 30...)
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
+    const step = width < 500 ? 30 : 15; // fewer labels on phones so they don't collide
     days.forEach((day, i) => {
-      if (day % 15 === 0) {
+      if (day % step === 0) {
         const x = pad.left + (i / (days.length - 1)) * chartW;
         ctx.fillText(`Day ${day}`, x, pad.top + chartH + 10);
       }
