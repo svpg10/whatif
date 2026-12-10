@@ -30,7 +30,6 @@ window.WhatIf.navigate = function(pageName, options = {}) {
   if (!introPlayed || isIntroOverlayVisible) {
     // Record target page so intro can route them there after gate completion
     window.WhatIf.pendingTargetPage = pageName;
-    console.log(`[Router Guard] Intro not completed. Queued pending page: ${pageName}`);
     return;
   }
 
@@ -137,7 +136,6 @@ window.WhatIf.Drawer = {
     void drawer.offsetWidth;
     drawer.classList.add('open');
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
-    console.log('[Drawer] OPENED');
   },
 
   close: function() {
@@ -149,7 +147,6 @@ window.WhatIf.Drawer = {
     this._isOpen = false;
     drawer.classList.remove('open');
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
-    console.log('[Drawer] CLOSED');
     setTimeout(function() {
       if (!drawer.classList.contains('open')) {
         drawer.style.display = 'none';
@@ -158,7 +155,6 @@ window.WhatIf.Drawer = {
   },
 
   toggle: function() {
-    console.log('[Drawer] toggle called, _isOpen=' + this._isOpen);
     if (this._isOpen) {
       this.close();
     } else {
