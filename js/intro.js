@@ -506,7 +506,7 @@
       rotateY: -4,
       scale: 1,
       duration: 1.8,
-      ease: 'power1.out',
+      ease: 'power3.out',
     }, T.SOLO_CARD_START);
 
     // Card glides past camera into blur
