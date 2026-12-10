@@ -1546,7 +1546,7 @@ input[type="range"]::-moz-range-thumb {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  animation: letter-card-scroll 0.35s linear infinite;
+  animation: letter-card-scroll 1.4s linear infinite; /* 0.35s read as flicker */
   z-index: 1;
 }
 
