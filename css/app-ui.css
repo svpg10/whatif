@@ -278,3 +278,35 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
 .ui-flow button { border: 0; border-radius: 8px; min-height: 40px; }
 .ui-flow button[aria-current="step"] { background: rgba(56, 225, 255, 0.1); color: var(--timeline-cyan); }
 .branch-tabs { border-radius: 12px; }
+
+/* ===== Timelines page ===== */
+#page-multiverse .multiverse-container { max-width: 1000px; padding: 16px 16px 8px; border-radius: 16px; position: relative; }
+#page-multiverse .multiverse-branches { max-width: 1000px; }
+.mv-tick { stroke: rgba(226, 232, 240, 0.08); stroke-dasharray: 3 5; }
+.mv-tick-label, .mv-axis-title { fill: #8b93ab; font: 500 12px var(--font-mono); }
+.mv-trunk { stroke: #e2e8f0; stroke-width: 3; stroke-linecap: round; fill: none; }
+.mv-today-dot { fill: #e2e8f0; }
+.mv-today-label, .mv-split-label { fill: #a9b2c9; font: 500 13px var(--font-body); }
+.mv-split { fill: #E62429; stroke: #0b0e17; stroke-width: 3; }
+.mv-path { stroke: var(--branch); stroke-width: 3; fill: none; stroke-linecap: round; }
+.mv-path-glow { stroke: var(--branch); stroke-width: 9; fill: none; opacity: 0.28; stroke-linecap: round; }
+.mv-path-hit { stroke: transparent; stroke-width: 26; fill: none; pointer-events: stroke; cursor: pointer; }
+.mv-pulse { fill: #ffffff; opacity: 0; filter: drop-shadow(0 0 6px var(--branch)); pointer-events: none; }
+.mv-end { fill: #0b0e17; stroke: var(--branch); stroke-width: 3; }
+.mv-end-name { fill: #e2e8f0; font: 600 14px var(--font-body); }
+.mv-end-value { fill: #a9b2c9; font: 500 12px var(--font-mono); }
+.mv-node { cursor: pointer; }
+.mv-branch { transition: opacity 0.2s cubic-bezier(.2,.8,.2,1); }
+.mv-focusing .mv-branch:not(.mv-focus) { opacity: 0.22; }
+.mv-branch.mv-focus .mv-path { stroke-width: 4; }
+.mv-branch-card { display: flex; flex-direction: column; gap: 8px; text-align: left; font-family: inherit; color: inherit;
+  border-top: 3px solid var(--branch) !important; transition: border-color 0.2s, background-color 0.2s; }
+.mv-branch-card.mv-focus { border-color: var(--branch) !important; }
+.mv-branch-title { color: var(--branch); margin-bottom: 0; }
+.mv-branch-meta { color: #a9b2c9; font: 500 12px var(--font-mono); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  /* the cards carry names and values on phones; keep the drawing legible */
+  .mv-end-name, .mv-end-value { display: none; }
+  .mv-tick-label, .mv-axis-title, .mv-today-label, .mv-split-label { font-size: 26px; }
+  .mv-end { r: 14; }
+}
