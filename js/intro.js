@@ -754,6 +754,7 @@
   function finishIntro() {
     if (animFrameId) cancelAnimationFrame(animFrameId);
     if (mainTimeline) mainTimeline.kill();
+    if (typeof gsap !== 'undefined' && gsap.ticker) gsap.ticker.lagSmoothing(500, 33);
     stopAllAudio();
     document.documentElement?.style.removeProperty('overflow');
     document.getElementById('intro-gate')?.remove();
@@ -1037,6 +1038,7 @@
         // Build and start the intro
         buildDOM();
         bindEvents();
+        gsap.ticker.lagSmoothing(250, 33);
         mainTimeline = buildTimeline();
         mainTimeline.play();
         startMarvelSoundtrack(0); // Audio plays from the VERY BEGINNING — guaranteed!
