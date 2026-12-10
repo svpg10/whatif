@@ -207,34 +207,34 @@
           </div>
 
           <div class="history-prompt-block">
-            <span class="history-prompt-label">USER DECISION PROMPT:</span>
+            <span class="history-prompt-label">Question</span>
             <h3 class="history-prompt-text">"${escapeHtml(entry.prompt)}"</h3>
           </div>
 
           <div class="history-outcome-grid">
             <div class="history-outcome-item">
-              <span class="outcome-label">SIMULATION LEADER</span>
+              <span class="outcome-label">Leading timeline</span>
               <span class="outcome-val text-gold">${escapeHtml(entry.winnerBranch)}</span>
             </div>
             <div class="history-outcome-item">
-              <span class="outcome-label">WINNER SCORE</span>
+              <span class="outcome-label">Score</span>
               <span class="outcome-val text-cyan">${escapeHtml(entry.score)}</span>
             </div>
             <div class="history-outcome-item history-vars-item">
-              <span class="outcome-label">VARIABLES TESTED</span>
+              <span class="outcome-label">Settings</span>
               <span class="outcome-val">${escapeHtml(entry.variables)}</span>
             </div>
           </div>
 
           <div class="history-verdict-box">
-            <span class="verdict-tag">SYSTEM ANALYSIS:</span>
+            <span class="verdict-tag">Verdict</span>
             <p class="verdict-summary">${escapeHtml(entry.verdict)}</p>
           </div>
 
           <div class="history-card-footer">
-            <span class="history-memory-tag">● ${memoryOnly ? 'IN MEMORY ONLY' : 'SAVED IN THIS BROWSER'}</span>
+            <span class="history-memory-tag">${memoryOnly ? 'In memory only' : 'Saved in this browser'}</span>
             <button class="btn-secondary btn-sm history-reload-btn" data-reload-id="${escapeHtml(entry.id)}">
-              ↺ RELOAD TIMELINE ▸
+              Reload
             </button>
           </div>
         </article>
