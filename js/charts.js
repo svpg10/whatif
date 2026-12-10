@@ -219,7 +219,7 @@ window.WhatIf.Charts = (function() {
     const y = pad.top;
 
     ['C', 'B', 'A'].forEach(b => {
-      const text = `${BRANCH_SHAPES[b]} ${BRANCH_NAMES[b]}`;
+      const text = width < 500 ? `${BRANCH_SHAPES[b]} ${b}` : `${BRANCH_SHAPES[b]} ${BRANCH_NAMES[b]}`;
       ctx.fillStyle = COLORS[`branch${b}`];
       ctx.fillText(text, x, y);
       x -= ctx.measureText(text).width + 15;
