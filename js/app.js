@@ -129,13 +129,6 @@ window.WhatIf.Drawer = {
     var toggleBtn = document.getElementById('nav-menu-toggle');
     if (!drawer) { console.warn('[Drawer] #nav-drawer not found'); return; }
 
-    // Refresh System Terminal ID badge
-    var sysIdEl = document.getElementById('drawer-sys-node-id');
-    if (sysIdEl && window.WhatIf.History) {
-      sysIdEl.textContent = window.WhatIf.History.getSystemId();
-    }
-    const status = drawer.querySelector('.drawer-sys-status');
-    if (status) status.textContent = '● LOCAL BROWSER PROFILE · NO ACCOUNT';
 
     this._isOpen = true;
     drawer.removeAttribute('hidden');
