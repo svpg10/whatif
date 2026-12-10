@@ -241,7 +241,7 @@ window.WhatIf.Compare = {
       const presetKey = state.currentPreset;
       const preset = window.WhatIf.Scenarios.current();
       const winner = this.lastWinner || 'B';
-      const branchInfo = preset.branches ? preset.branches[winner] : { name: `Branch ${winner}` };
+      const branchInfo = preset.branches ? preset.branches[winner] : { name: `Timeline ${winner}` };
       const textEl = document.getElementById('verdict-text');
       const verdict = textEl ? textEl.textContent : 'Simulation evaluated across all timeline branches.';
 
@@ -249,8 +249,8 @@ window.WhatIf.Compare = {
         prompt: state.decision || preset.decision,
         presetKey: presetKey,
         presetTitle: preset.title,
-        sector: preset.title ? `SECTOR · ${preset.title.toUpperCase()}` : 'ACTIVE TIMELINE SECTOR',
-        winnerBranch: `Branch ${winner} (${branchInfo.name})`,
+        sector: preset.title || 'Custom question',
+        winnerBranch: `Timeline ${winner} (${branchInfo.name})`,
         score: `${this.lastMaxScore ?? 0}/100`,
         verdict: verdict
       });
