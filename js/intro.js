@@ -669,14 +669,14 @@
 
     // Screen shake on landing
     tl.to(document.getElementById('intro-overlay'), {
+      // fewer, longer steps: 25ms keyframes are shorter than a frame and read as stutter
       keyframes: [
-        { x: -6, y: -4, duration: 0.025 },
-        { x: 6, y: 3, duration: 0.025 },
-        { x: -5, y: 4, duration: 0.025 },
-        { x: 5, y: -2, duration: 0.025 },
-        { x: -3, y: 2, duration: 0.025 },
-        { x: 0, y: 0, duration: 0.025 },
+        { x: -5, y: -3, duration: 0.05 },
+        { x: 4, y: 3, duration: 0.05 },
+        { x: -2, y: 1, duration: 0.05 },
+        { x: 0, y: 0, duration: 0.06 },
       ],
+      ease: 'sine.inOut',
     }, T.LOGO_REVEAL + 0.08);
 
     // Diagonal light sweep
