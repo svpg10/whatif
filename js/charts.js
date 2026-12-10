@@ -93,7 +93,8 @@ window.WhatIf.Charts = (function() {
     const maxVal = Math.max(...allValues);
     const minVal = Math.min(...allValues);
     const range = maxVal - minVal || 1;
-    const yMin = minVal - range * 0.1;
+    // Never pad a non-negative series below zero (e.g. adoption % showing -1.0).
+    const yMin = minVal >= 0 ? Math.max(0, minVal - range * 0.1) : minVal - range * 0.1;
     const yMax = maxVal + range * 0.1;
 
     // Draw background
