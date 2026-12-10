@@ -107,7 +107,11 @@
     const sVals = window.WhatIf.state.sliderValues || {};
     const keys = Object.keys(sVals);
     if (keys.length === 0) return "Default parameters";
-    return keys.slice(0, 3).map(k => `${k}: ${sVals[k]}`).join(' · ');
+    const sliders = window.WhatIf.Scenarios?.current()?.sliders || [];
+    return keys.slice(0, 3).map(k => {
+      const s = sliders.find(item => item.id === k);
+      return s ? `${s.label}: ${sVals[k]}${s.unit ? ' ' + s.unit : ''}` : `${k}: ${sVals[k]}`;
+    }).join(' · ');
   }
 
   /**
