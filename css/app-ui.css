@@ -272,3 +272,9 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
 #app :is(.kpi-label,.sector-tag,.home-eyebrow,.scenario-metric,.scenario-arrow,.deck-badge,.disclosures-badge,.branch-name,
   .mv-branch-title,.detail-title,.detail-section h4,.detail-label,.compare-table th,.analysis-label,.history-kicker,
   .step-dt-badge,.dt-box-title,.priority-label,.slider-label,.branch-tab) { text-transform: none !important; letter-spacing: normal !important; }
+
+/* ===== Step bar: a real segmented control, not an invisible strip ===== */
+.ui-flow { background: var(--ui-surface, #12131c); border-radius: 12px; padding: 4px; }
+.ui-flow button { border: 0; border-radius: 8px; min-height: 40px; }
+.ui-flow button[aria-current="step"] { background: rgba(56, 225, 255, 0.1); color: var(--timeline-cyan); }
+.branch-tabs { border-radius: 12px; }
