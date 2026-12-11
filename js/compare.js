@@ -104,7 +104,7 @@ window.WhatIf.Compare = {
     let html = `<tr><th scope="row">Overall Score</th>`;
     ['A', 'B', 'C'].forEach(b => {
       const isWinner = scores[b] === scores[winner] ? 'score-cell winner text-gold' : 'score-cell';
-      html += `<td class="${isWinner}" style="font-weight:700;">${scores[b]}</td>`;
+      html += `<td class="${isWinner}">${scores[b]}</td>`;
     });
     html += `</tr>`;
 
@@ -119,8 +119,7 @@ window.WhatIf.Compare = {
       html += `<tr><th scope="row">${m.label}</th>`;
       ['A', 'B', 'C'].forEach(b => {
         const val = results.branches[b].rawScores[m.key];
-        const highlight = b === winner ? 'style="color:var(--star-white); font-weight:600;"' : '';
-        html += `<td ${highlight}>${val}/100</td>`;
+        html += `<td${b === winner ? ' class="is-winner"' : ''}>${val}/100</td>`;
       });
       html += `</tr>`;
     });
@@ -166,7 +165,7 @@ window.WhatIf.Compare = {
       div.dataset.branch = b;
       div.open = hadDetails ? opened.has(b) : b === this.lastWinner;
       div.innerHTML = `
-        <summary><span class="detail-title" style="color:var(--branch-${b.toLowerCase()});">
+        <summary><span class="detail-title branch-col-${b.toLowerCase()}">
           <span>${bInfo.shape}</span> Timeline ${b}: ${e(bInfo.name)}
         </span></summary>
         <div class="ui-detail-body">

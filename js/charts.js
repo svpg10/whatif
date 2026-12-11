@@ -267,7 +267,7 @@ window.WhatIf.Charts = (function() {
           if (activeBranch !== 'all' && activeBranch !== b) return;
           const val = data?.branches?.[b]?.timeSeries?.[metric]?.[index];
           if (val !== undefined) {
-            html += `<span style="color:${COLORS[`branch${b}`]}">${BRANCH_SHAPES[b]} ${b}: ${val.toFixed(2)}</span><br>`;
+            html += `<span class="branch-col-${b.toLowerCase()}">${BRANCH_SHAPES[b]} ${b}: ${val.toFixed(2)}</span><br>`;
           }
         });
         

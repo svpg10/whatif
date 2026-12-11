@@ -97,7 +97,7 @@ window.WhatIf.Demo = {
       
       const verdict = document.getElementById('verdict-text');
       if (verdict) {
-        verdict.innerHTML = `<span style="display:inline-block; background:var(--rift-crimson); color:#fff; padding:2px 8px; border-radius:4px; font-weight:bold; font-size:0.8rem; margin-bottom:6px;">Ranking changed</span><br>` + verdict.innerHTML;
+        verdict.innerHTML = `<span class="demo-change-badge">Ranking changed</span><br>` + verdict.innerHTML;
       }
     });
 

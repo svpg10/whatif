@@ -329,3 +329,11 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
   .mv-tick-label, .mv-axis-title, .mv-today-label, .mv-split-label { font-size: 26px; }
   .mv-end { r: 14; }
 }
+
+/* Rows and badges that used to be inline styles in JS */
+.drawer-assumptions-list { display: flex; flex-direction: column; gap: 12px; }
+.drawer-assumption-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(226, 232, 240, 0.1); color: #F4F6FF; font-size: 0.85rem; }
+.drawer-assumption-value { font-family: var(--font-mono); color: #38E1FF; font-variant-numeric: tabular-nums; }
+.compare-table .score-cell { font-weight: 700; }
+.compare-table td.is-winner { color: var(--star-white); font-weight: 600; }
+.demo-change-badge { display: inline-block; margin-bottom: 6px; padding: 2px 8px; border-radius: 4px; background: var(--rift-crimson); color: #fff; font-size: 0.8rem; font-weight: 600; }
