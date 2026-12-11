@@ -199,7 +199,7 @@ window.WhatIf.Compare = {
     const preset = window.WhatIf.Scenarios.current();
     const verdict = document.getElementById('verdict-text')?.textContent || '';
     
-    let content = `WHAT IF? — Future Decision Simulator\n`;
+    let content = `WhatIf decision summary\n`;
     content += `==========================================\n\n`;
     content += `Decision: ${state.decision || preset.decision}\n`;
     content += `Preset: ${preset.title}\n`;
