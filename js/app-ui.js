@@ -15,7 +15,7 @@
   // Only boxes with a visible edge hide the background light. Shielding bare text or
   // whole pages made the light vanish in invisible rectangles.
   const PANELS = SURFACES + ',.assumption-item';
-  const OVERLAY_BOXES = '.consent-panel,#assumptions-drawer .drawer-content,#nav-drawer .nav-drawer-panel,#nav-drawer .drawer-system-card';
+  const OVERLAY_BOXES = '.consent-panel,#assumptions-drawer .drawer-content,#nav-drawer .nav-drawer-panel';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer = matchMedia('(hover: none), (pointer: coarse)');
   const maskSupported = CSS.supports('mask-image', 'linear-gradient(black, black)');

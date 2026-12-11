@@ -95,7 +95,7 @@ body[data-ui-page] #nexus-cursor-canvas { z-index: 0 !important; }
   -webkit-text-fill-color: #f1f5f9; color: #f1f5f9;
 }
 #app :is(h2,h3) { text-transform: none; letter-spacing: -.02em; line-height: 1.35; }
-#app :is(.text-gold,.text-cyan,.text-violet) { text-shadow: none; }
+#app :is(.text-gold,.text-cyan { text-shadow: none; }
 #app .text-gold { color: #ff6570 !important; -webkit-text-fill-color: #ff6570 !important; }
 #app :is(.btn-primary,.btn-secondary), #consent-modal :is(.btn-primary,.btn-secondary) {
   font-family: var(--font-heading); text-transform: none; letter-spacing: 0;
@@ -145,7 +145,7 @@ body[data-ui-page] #nexus-cursor-canvas { z-index: 0 !important; }
 .home-journey li { display: flex; align-items: center; gap: 12px; }
 .home-journey li span { font: .65rem var(--font-mono); color: #38e1ff; border: 1px solid #374155; border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; }
 .decision-composer { background: #131726; border: 1px solid #374155; border-top: 2px solid #ff4d55; padding: 32px; border-radius: 12px; box-shadow: 0 16px 48px #0003; min-width: 0; }
-.composer-kicker { font: 500 .65rem/1.5 var(--font-mono); color: #b5bfd1; letter-spacing: .12em; margin-bottom: 12px; }
+
 .decision-composer label { display: block; color: #f1f5f9; font: 700 1.35rem/1.4 var(--font-heading); letter-spacing: -.02em; margin-bottom: 20px; }
 .decision-composer .nexus-input-wrap { max-width: none; margin: 0 0 12px; }
 .decision-composer .nexus-input { display: block; min-height: 144px; resize: vertical; padding: 16px; font: 400 1rem/1.65 var(--font-body); background: #0b0e17; box-shadow: none; border: 1px solid #64748b; border-radius: 8px; }
@@ -282,14 +282,14 @@ input[type="range"] { background: rgba(226, 232, 240, 0.18); }
 .consent-panel { border: 1px solid rgba(226, 232, 240, 0.16) !important; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6) !important; }
 
 /* no glowing text or buttons */
-#app :is(h1,h2,h3,.text-gold,.text-cyan,.text-violet,.kpi-value,.priority-value,.slider-value,.sector-shape,.verdict-title,.btn-primary) { text-shadow: none !important; }
+#app :is(h1,h2,h3,.text-gold,.text-cyan,.kpi-value,.priority-value,.slider-value,.sector-shape,.verdict-title,.btn-primary) { text-shadow: none !important; }
 #app :is(.btn-primary,.branch-tab.active,.chip.selected) { box-shadow: none !important; }
 #app .btn-primary:hover { transform: none; filter: brightness(1.1); }
 #app .mv-branch-card:hover, #app .scenario-card:hover { transform: none !important; }
 
 /* sentence case instead of wide-tracked capitals */
 #app :is(.kpi-label,.sector-tag,.home-eyebrow,.scenario-metric,.scenario-arrow,.deck-badge,.disclosures-badge,.branch-name,
-  .mv-branch-title,.detail-title,.detail-section h4,.detail-label,.compare-table th,.analysis-label,.history-kicker,
+  .mv-branch-title,.detail-title,.detail-section h4,.compare-table th,.analysis-label,
   .step-dt-badge,.dt-box-title,.priority-label,.slider-label,.branch-tab) { text-transform: none !important; letter-spacing: normal !important; }
 
 /* ===== Step bar: a real segmented control, not an invisible strip ===== */
