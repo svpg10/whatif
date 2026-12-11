@@ -1,13 +1,4 @@
-/**
- * cursor-dots.js — Subtle Crimson Proximity Brightening
- * 
- * Provides a clean, elegant red brightening effect for the background grid:
- * - When the cursor or finger moves over the screen, nearby dots smoothly
- *   brighten to a vibrant crimson red.
- * - Soft, subtle red ambient warmth beneath the pointer.
- * - Clean and refined: no aim-lock crosshairs, no reticles, no harsh white flares.
- * - Supports both mouse movement and responsive touch.
- */
+/** Background dot grid: dots near the pointer (mouse or touch) brighten to red. */
 (function () {
   'use strict';
 

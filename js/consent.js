@@ -1,8 +1,4 @@
-/**
- * consent.js — Pre-simulation mandatory consent modal
- * Shows a two-checkbox modal before any simulation begins.
- * Records consent timestamp and policy versions.
- */
+/** Consent dialog shown before the first simulation; stores when and which policy versions were accepted. */
 (function () {
   'use strict';
 

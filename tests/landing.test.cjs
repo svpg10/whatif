@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const protectedFiles = {
   "landing.html": "1ef1346a8eb202eb448c01b814c0c01147ae60c66eb274dc6ed3334fa06f1c9d",
   "css/styles.css": "b26a2d5d248a954a58e80a5414400f228b4fbeb63be8778003e7431498e13e42",
-  "js/cursor-dots.js": "eebfb926688f0351252d4997c8a73afafb8dd85c93c8a21be158a4220f70bb98",
+  "js/cursor-dots.js": "e5b54d7ac6076e97b9e70a4162d1c7d461f44ce296535f9caa8d285ba76cb280",
   "assets/logo.png": "3a07d633277ad9be79fd3ed881af187f96b470a8260e7abc5a81ae0af2fa9a08",
   "assets/logo.svg": "c02f1bf8f3d01296e17751d162e83d1c7d3e9548848640338a5d323c755a8ec9",
   "assets/eye.svg": "f74801b6d44e2eed820ef4b8c817f6a99ba730ef2298119e916f522a22c1b0da",

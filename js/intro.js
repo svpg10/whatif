@@ -1,22 +1,12 @@
 /**
- * intro.js — Cinematic Marvel-Inspired Flashcard-to-Logo Opening
- * ===============================================================
- * "WHAT IF? — Future Decision Simulator"
- *
- * Full Marvel Studios style cinematic audio & visual progression (15–19s):
- * 0:00–0:02 — Darkness & atmosphere + low mysterious D-pedal drone
- * 0:02–0:04 — First flashcard ("What is an FPGA?") emerges from fog + resonant whoosh
- * 0:04–0:06 — Secondary triad cards (Ohm's Law, FSM, Transistor) glide in
- * 0:06–0:11 — Knowledge nebula flight + accelerating comic book page flutter rustle
- * 0:11–0:14 — Marvel letter silhouette (W-H-A-T-I-F) card flips + heroic orchestral brass fanfare
- * 0:14–0:16 — Rapid consolidation + convergence flash + iconic sub-bass BOOM & orchestral impact!
- * 0:16–0:18 — WHATIF logo reveal with diagonal specular gleam, gold embers, Watcher eye & tagline
- * 0:18–0:19 — Smooth cinematic transition directly into the application interface
+ * Opening sequence: semiconductor question cards fly past the camera, form the
+ * W-H-A-T-I-F letters, collapse into the logo, then hand over to the app.
+ * Timings live in T below.
  */
 (function () {
   'use strict';
 
-  /* ── Master Timing Constants (seconds) ── */
+  /* Master Timing Constants (seconds) */
   const T = {
     ATMOSPHERE_START: 0.0,
     SOLO_CARD_START: 1.8,
@@ -35,7 +25,7 @@
     SKIP_VISIBLE: 0.5,
   };
 
-  /* ── Educational Flashcard Content ── */
+  /* Educational Flashcard Content */
   const KNOWLEDGE_ITEMS = [
     {"cat":"CHIP FUTURES","q":"What comes after silicon scaling?","a":"New materials, stacked devices and smarter system integration."},
     {"cat":"3D INTEGRATION","q":"What if chips grew vertically?","a":"Explore stacked logic and memory beyond a flat chip."},
@@ -67,7 +57,7 @@
     {"cat":"NEXT-GEN CHIPS","q":"What if we explored before we fabricated?","a":"Compare semiconductor design choices before committing to a new direction."},
   ];
 
-  /* ── Global State ── */
+  /* Global State */
   window.WhatIf = window.WhatIf || {};
   window.WhatIf.soundEnabled = true; // ALWAYS ON by default (No sound toggle button)
   window.WhatIf.introPlayed = false;
@@ -136,7 +126,7 @@
    * If the AudioContext is suspended (browser autoplay policy), it attempts
    * to resume first, then plays from the correct position in the track.
    *
-   * @param {number} startOffset — How many seconds into the animation we are
+   * @param {number} startOffset How many seconds into the animation we are
    *                                (used to seek into the WAV so audio stays in sync).
    */
   function startMarvelSoundtrack(startOffset = 0) {
@@ -257,7 +247,7 @@
     // 1. Accessible Heading
     const sr = document.createElement('h1');
     sr.className = 'sr-only';
-    sr.textContent = 'WHAT IF? — Future Decision Simulator';
+    sr.textContent = 'WhatIf: future decision simulator';
     overlay.appendChild(sr);
 
     // 2. Atmospheric Canvas
@@ -335,7 +325,7 @@
     flightStage.appendChild(cameraRig);
     overlay.appendChild(flightStage);
 
-    // 4. Marvel-style Silhouette Letters (0:11.5–0:14: W-H-A-T-I-F)
+    // 4. Letter cards W-H-A-T-I-F (0:11.5 to 0:14)
     const lettersWrap = document.createElement('div');
     lettersWrap.className = 'intro-letters-wrap';
     lettersWrap.id = 'intro-letters-wrap';
@@ -431,7 +421,7 @@
     cta.setAttribute('aria-label', 'Enter the multiverse and open the future decision simulator');
     overlay.appendChild(cta);
 
-    // 11. Controls (Skip and Replay ONLY — NO sound button as requested)
+    // 11. Controls: skip and replay only
     const skip = document.createElement('button');
     skip.className = 'intro-skip';
     skip.id = 'intro-skip';
@@ -481,7 +471,7 @@
       ease: 'power2.out',
     }, T.SKIP_VISIBLE);
 
-    /* ── 0:00–0:02 — Darkness & atmosphere ── */
+    /* 0:00 to 0:02: Darkness & atmosphere */
     // Continuous slow camera push forward
     tl.to(cameraRig, {
       z: 800, // past ~900 (the stage perspective) cards fly behind the camera and blow up
@@ -489,7 +479,7 @@
       ease: 'power2.inOut', // one continuous move: no speed jump when the nebula starts
     }, 0);
 
-    /* ── 0:02–0:04 — First Flashcard Appears ("What is an FPGA?") ── */
+    /* 0:02 to 0:04: First Flashcard Appears ("What is an FPGA?") */
     tl.fromTo(heroCard, {
       opacity: 0,
       z: -500,
@@ -517,7 +507,7 @@
       ease: 'power2.in',
     }, T.SOLO_CARD_EXIT);
 
-    /* ── 0:04–0:06 — Secondary Flashcards (Triad) ── */
+    /* 0:04 to 0:06: Secondary Flashcards (Triad) */
     tl.fromTo(triad0, {
       opacity: 0,
       x: -260,
@@ -560,7 +550,7 @@
       ease: 'power2.out',
     }, T.TRIAD_START + 0.7);
 
-    /* ── 0:06–0:09 — Large Flashcard Environment / Camera Flight ── */
+    /* 0:06 to 0:09: Large Flashcard Environment / Camera Flight */
     tl.to('.nebula-card', {
       opacity: 0.9,
       duration: 0.8,
@@ -574,7 +564,7 @@
       ease: 'power1.in',
     }, T.NEBULA_START + 0.5);
 
-    /* ── 0:09–0:12 — Flashcards Begin Converging ── */
+    /* 0:09 to 0:12: Flashcards Begin Converging */
     tl.to('.nebula-card', {
       x: 0,
       y: 0,
@@ -588,7 +578,7 @@
       ease: 'power2.inOut',
     }, T.CONVERGENCE_START);
 
-    /* ── 0:11.5–0:14 — Flashcards Form the WHATIF Silhouette ── */
+    /* 0:11.5 to 0:14: Flashcards Form the WHATIF Silhouette */
     tl.to('.nebula-card', {
       opacity: 0,
       scale: 0.2,
@@ -619,7 +609,7 @@
       ease: 'power1.inOut',
     }, T.LETTERS_START + 0.4);
 
-    /* ── 0:14–0:16 — Flashcards Collapse into Logo + Flash + BOOM ── */
+    /* 0:14 to 0:16: Flashcards Collapse into Logo + Flash + BOOM */
     tl.to(lettersWrap, {
       scale: 0.85,
       opacity: 0,
@@ -651,7 +641,7 @@
       ease: 'power2.out',
     }, T.BOOM_TIME + 0.05);
 
-    /* ── 0:16–0:18 — WHATIF Logo Reveal ── */
+    /* 0:16 to 0:18: WHATIF Logo Reveal */
     tl.fromTo(logo, {
       opacity: 0,
       scale: 0.05,
@@ -728,7 +718,7 @@
       onComplete: onSequenceFinished,
     }, T.TAGLINE_FADE + 0.4);
 
-    /* ── 0:18–0:19 — Transition into the actual website interface ── */
+    /* 0:18 to 0:19: Transition into the actual website interface */
     tl.call(() => {
       transitionToApp();
     }, null, T.TRANSITION_TO_APP);
@@ -889,7 +879,7 @@
           window.removeEventListener(evt, unlockAudio);
         });
       } else if (!bgmAudioBuffer) {
-        // BGM not loaded yet — preload and play as soon as ready
+        // Music not loaded yet: load it, then play
         preloadBGM().then(() => {
           if (isTransitioned) return;
           const ct = getAudioCtx();
@@ -903,7 +893,7 @@
         });
       }
     };
-    // Listen on MULTIPLE events, do NOT use once — keep retrying until audio plays
+    // Retry on several events until the browser allows audio
     ['pointerdown', 'touchstart', 'click', 'keydown', 'mousedown'].forEach((evt) => {
       window.addEventListener(evt, unlockAudio, { passive: true });
     });
@@ -1026,13 +1016,13 @@
         gsap.ticker.lagSmoothing(250, 33);
         mainTimeline = buildTimeline();
         mainTimeline.play();
-        startMarvelSoundtrack(0); // Audio plays from the VERY BEGINNING — guaranteed!
+        startSoundtrack(0); // start the music with the first frame
       };
 
       if (assetsReady) {
         doLaunch();
       } else {
-        // Assets still loading — show a brief "Loading..." then launch
+        // Assets still loading: show "Loading" briefly, then launch
         gate.querySelector('#intro-watch').textContent = 'Loading intro…';
         Promise.race([Promise.all([fontsReady, bgmReady]), new Promise(resolve => setTimeout(resolve, 2000))]).finally(() => {
           doLaunch();

@@ -1,10 +1,4 @@
-/**
- * history.js — System Recognition & Chat/Simulation History Engine
- * ==============================================================
- * Recognizes the single user on this system (device terminal).
- * Persists and remembers past chat prompts, decision scenarios, 
- * variable configurations, and simulation outcomes across sessions.
- */
+/** Saves past decisions (question, settings, scores) in this browser and restores them. */
 (function () {
   'use strict';
 
