@@ -2,10 +2,10 @@ window.WhatIf = window.WhatIf || {};
 
 window.WhatIf.Charts = (function() {
   const COLORS = {
-    branchA: '#E62429',  // Marvel Crimson Red
-    branchB: '#38E1FF',  // Cosmic Cyan
-    branchC: '#A78BFA',  // Variant Violet
-    grid: '#26141B',     // Dark Crimson Slate
+    branchA: '#E62429',
+    branchB: '#38E1FF',
+    branchC: '#A78BFA',
+    grid: '#26141B',
     text: '#94A3B8',     // Silver Mist
     bg: '#0C0D14',       // Deep Void
     white: '#FFFFFF'     // Star White

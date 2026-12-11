@@ -1,6 +1,6 @@
 window.WhatIf = window.WhatIf || {};
 
-// Page breadcrumbs mapping for active location indicator
+// Page names for the location pill
 const PAGE_TITLES = {
   'home': 'Home',
   'history': 'History',
@@ -21,8 +21,7 @@ window.WhatIf.navigate = function(pageName, options = {}) {
   if (pageName !== 'analysis' && window.WhatIf.Analysis) window.WhatIf.Analysis.controller?.abort();
   if (['multiverse', 'simulate', 'compare'].includes(pageName) && !window.WhatIf.Scenarios.current()) pageName = 'analysis';
 
-  // STRICT INTRO GUARD:
-  // If the user has not completed the intro sequence, they CANNOT access any internal pages.
+  // Until the intro has finished (or been skipped), keep the user on it.
   const introPlayed = window.WhatIf.introPlayed;
   const overlay = document.getElementById('intro-overlay');
   const isIntroOverlayVisible = overlay && overlay.style.display !== 'none' && !overlay.hasAttribute('hidden');
@@ -117,7 +116,7 @@ window.WhatIf.renderModelPage = function() {
   container.innerHTML = html;
 };
 
-// Drawer controls — uses a simple boolean to avoid double-toggle bugs
+// Drawer controls: one boolean so a double click cannot toggle twice
 window.WhatIf.Drawer = {
   _isOpen: false,
 
