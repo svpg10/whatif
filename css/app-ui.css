@@ -177,7 +177,7 @@ body[data-ui-page] #nexus-cursor-canvas { z-index: 0 !important; }
 #page-home .home-disclosures-bar { max-width: none; margin-top: 0; padding: 24px; border: 1px solid #374155; border-radius: 8px; background: #0f1320; box-shadow: none; }
 #page-home .disclosures-badge { font-family: var(--font-body); font-weight: 600; letter-spacing: .04em; }
 #intro-gate { padding: 24px; text-align: center; }
-#intro-gate button { max-width: 100%; line-height: 1.5 !important; }
+#intro-gate button { max-width: 100%; line-height: 1.5; }
 @media (max-width: 1000px) {
   .home-hero { gap: 32px; }
   .home-introduction { padding: 24px; }

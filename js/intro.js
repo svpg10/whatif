@@ -397,7 +397,7 @@
     lightSweep.className = 'intro-light-sweep';
     // Own clip box so the sweep stays on the logo while the glow can still spill out.
     const sweepClip = document.createElement('div');
-    sweepClip.style.cssText = 'position:absolute; inset:0; overflow:hidden; pointer-events:none;';
+    sweepClip.className = 'intro-sweep-clip';
     sweepClip.appendChild(lightSweep);
     logoWrap.appendChild(sweepClip);
 
@@ -965,22 +965,10 @@
     gate.setAttribute('role', 'dialog');
     gate.setAttribute('aria-modal', 'true');
     gate.setAttribute('aria-label', 'Welcome to What If');
-    gate.style.cssText = `
-      position: fixed; inset: 0; z-index: 99999;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #05060F; cursor: pointer;
-      font-family: 'Inter', sans-serif;
-    `;
     gate.innerHTML = `
-      <img src="assets/logo.png" alt="WHAT IF?" style="width: min(320px, 60vw); margin-bottom: 32px; opacity: 0.92; filter: drop-shadow(0 0 30px rgba(242,184,75,0.35));">
-      <button type="button" id="intro-watch" style="background:transparent; border:1px solid #64748B; border-radius:8px; padding:16px 24px; color:#E2E8F0; font:600 16px Inter,sans-serif; cursor:pointer;">▶ &nbsp; Watch the semiconductor futures intro</button>
-      <button type="button" id="intro-enter" style="margin-top:16px; background:#B80F16; border:1px solid #FF4D55; border-radius:8px; padding:16px 24px; color:white; font:600 16px Inter,sans-serif; cursor:pointer;">Go straight to the app →</button>
-      <style>
-        @keyframes gatePulse {
-          0%, 100% { opacity: 0.6; }
-          50% { opacity: 1; }
-        }
-      </style>
+      <img src="assets/logo.png" alt="WHAT IF?" class="intro-gate-logo">
+      <button type="button" id="intro-watch" class="intro-gate-btn">▶ &nbsp; Watch the semiconductor futures intro</button>
+      <button type="button" id="intro-enter" class="intro-gate-btn intro-gate-btn-primary">Go straight to the app →</button>
     `;
     document.body.appendChild(gate);
     gate.querySelector('#intro-enter').addEventListener('click', e => {
