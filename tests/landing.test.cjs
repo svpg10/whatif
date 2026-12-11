@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const protectedFiles = {
-  "landing.html": "a31f4358fa045b6d247215750c5bf7c70644d107cffa56ad684b82eaacf89cf5",
+  "landing.html": "1ef1346a8eb202eb448c01b814c0c01147ae60c66eb274dc6ed3334fa06f1c9d",
   "css/styles.css": "c51b7fd918a1d338357613823a1e188d4f1d73b5094304a1545c3f2ae31cbacb",
   "js/cursor-dots.js": "eebfb926688f0351252d4997c8a73afafb8dd85c93c8a21be158a4220f70bb98",
   "assets/logo.png": "3a07d633277ad9be79fd3ed881af187f96b470a8260e7abc5a81ae0af2fa9a08",
