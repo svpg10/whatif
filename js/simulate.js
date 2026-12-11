@@ -84,13 +84,13 @@ window.WhatIf.Simulate = {
         const e = window.WhatIf.Scenarios.escapeHTML;
         const sVals = window.WhatIf.state.sliderValues || {};
         
-        let html = '<div class="drawer-assumptions-list" style="display:flex; flex-direction:column; gap:12px;">';
+        let html = '<div class="drawer-assumptions-list">';
         preset.sliders.forEach(s => {
           const val = sVals[s.id] !== undefined ? sVals[s.id] : s.default;
           html += `
-            <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(26,31,77,0.6);">
-              <span style="color:#F4F6FF; font-size:0.85rem;">${e(s.label)}</span>
-              <span style="font-family:'JetBrains Mono',monospace; color:#38E1FF; font-size:0.85rem;">${e(val)} ${e(s.unit)}</span>
+            <div class="drawer-assumption-row">
+              <span>${e(s.label)}</span>
+              <span class="drawer-assumption-value">${e(val)} ${e(s.unit)}</span>
             </div>
           `;
         });
