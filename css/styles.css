@@ -5,7 +5,7 @@
   --nebula: #2E151E;
   --nebula-light: #521C2B;
 
-  /* Primary Marvel "What If...?" Signature Palette */
+  /* Main palette */
   --marvel-red: #FF2B34;
   --red-bright: #FF4D55;
   --red-dark: #B80F16;
@@ -16,7 +16,7 @@
   --chrome-mid: #E2E8F0;
   --chrome-dark: #94A3B8;
   
-  /* Multiverse Energy Accents */
+  /* Timeline accents */
   --timeline-cyan: #38E1FF;
   --variant-violet: #B794F6;
   --rift-crimson: #FF2B34;
@@ -39,7 +39,7 @@
   --radius-sm: 8px;
   --radius-lg: 16px;
 
-  /* Cinematic Glows */
+  /* Glows (intro only) */
   --glow-crimson: 0 0 25px rgba(255, 43, 52, 0.6);
   --glow-gold: 0 0 25px rgba(242, 184, 75, 0.6);
   --glow-cyan: 0 0 24px rgba(56, 225, 255, 0.5);
@@ -55,10 +55,10 @@
   --branch-c: var(--variant-violet);
 }
 
-/* ---- Reset ---- */
+/* Reset */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ---- Base ---- */
+/* Base */
 html { font-size: 16px; scroll-behavior: smooth; }
 
 body {
@@ -72,7 +72,7 @@ body {
   position: relative;
 }
 
-/* Marvel comic halftone grid texture with brighter crimson energy dust */
+/* Background dot grid */
 body::before {
   content: '';
   position: fixed; inset: 0;
@@ -85,7 +85,7 @@ body::before {
   z-index: 0;
 }
 
-/* Ambient Multiverse Lighting for higher overall scene brightness */
+/* Background light */
 body::after {
   content: '';
   position: fixed; inset: 0;
@@ -101,7 +101,7 @@ img { max-width: 100%; display: block; }
 a { color: var(--timeline-cyan); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* ---- Typography (Restored Anton & Oswald) ---- */
+/* Typography (Restored Anton & Oswald) */
 .display-heading {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.4rem);
@@ -147,7 +147,7 @@ h2, h3 {
   color: #FFFFFF;
 }
 
-/* ---- Layout ---- */
+/* Layout */
 .page {
   display: none;
   min-height: 100vh;
@@ -162,7 +162,7 @@ h2, h3 {
   margin: 0 auto;
 }
 
-/* ---- Navigation with 3-Line Menu ---- */
+/* Navigation with 3-Line Menu */
 .navbar {
   position: fixed; top: 0; left: 0; right: 0;
   height: 56px;
@@ -183,7 +183,7 @@ h2, h3 {
   gap: 14px;
 }
 
-/* 3 Horizontal Stripes Hamburger Menu Button */
+/* Menu button */
 .nav-hamburger-btn {
   display: inline-flex;
   align-items: center;
@@ -267,7 +267,7 @@ h2, h3 {
   filter: drop-shadow(0 0 12px rgba(230, 36, 41, 0.7));
 }
 
-/* ---- Buttons (Marvel Red / Silver Aesthetic) ---- */
+/* Buttons */
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font-family: var(--font-heading); font-size: 1rem; font-weight: 600;
@@ -311,7 +311,7 @@ h2, h3 {
   box-shadow: 0 0 20px rgba(230, 36, 41, 0.45);
 }
 
-/* ---- Cards ---- */
+/* Cards */
 .card {
   background: linear-gradient(160deg, #151620 0%, #0D0E14 100%);
   border: 1px solid rgba(230, 36, 41, 0.22);
@@ -333,7 +333,7 @@ h2, h3 {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(230, 36, 41, 0.25);
 }
 
-/* ---- Unique Multiverse Scenario Deck (4 Distinct Sectors) ---- */
+/* Example cards */
 .scenario-deck-wrapper {
   margin: 2rem auto 2.2rem;
   max-width: 1040px;
@@ -493,7 +493,7 @@ h2, h3 {
   transition: transform 0.2s, color 0.2s;
 }
 
-/* --- Sector 01: Crimson (The Strait Closes) --- */
+/* Sector 01: Crimson (The Strait Closes) */
 .sector-crimson .sector-shape { color: var(--marvel-red); text-shadow: 0 0 8px rgba(255, 43, 52, 0.7); }
 
 .sector-crimson:hover, .sector-crimson.selected {
@@ -505,7 +505,7 @@ h2, h3 {
 .sector-crimson.selected::before, .sector-crimson.selected::after { border-color: var(--marvel-red); }
 .sector-crimson:hover .scenario-arrow, .sector-crimson.selected .scenario-arrow { color: var(--marvel-red); transform: translateX(2px); }
 
-/* --- Sector 02: Cyan (500 Chargers) --- */
+/* Sector 02: Cyan (500 Chargers) */
 .sector-cyan .sector-shape { color: var(--timeline-cyan); text-shadow: 0 0 8px rgba(56, 225, 255, 0.7); }
 
 .sector-cyan:hover, .sector-cyan.selected {
@@ -517,7 +517,7 @@ h2, h3 {
 .sector-cyan.selected::before, .sector-cyan.selected::after { border-color: var(--timeline-cyan); }
 .sector-cyan:hover .scenario-arrow, .sector-cyan.selected .scenario-arrow { color: var(--timeline-cyan); transform: translateX(2px); }
 
-/* --- Sector 03: Violet (The 4-Day Week) --- */
+/* Sector 03: Violet (The 4-Day Week) */
 .sector-violet .sector-shape { color: var(--variant-violet); text-shadow: 0 0 8px rgba(183, 148, 246, 0.7); }
 
 .sector-violet:hover, .sector-violet.selected {
@@ -529,7 +529,7 @@ h2, h3 {
 .sector-violet.selected::before, .sector-violet.selected::after { border-color: var(--variant-violet); }
 .sector-violet:hover .scenario-arrow, .sector-violet.selected .scenario-arrow { color: var(--variant-violet); transform: translateX(2px); }
 
-/* --- Sector 04: Gold (No Cars Downtown) --- */
+/* Sector 04: Gold (No Cars Downtown) */
 .sector-gold .sector-shape { color: #F2B84B; text-shadow: 0 0 8px rgba(242, 184, 75, 0.7); }
 
 .sector-gold:hover, .sector-gold.selected {
@@ -545,7 +545,7 @@ h2, h3 {
 .chip { cursor: pointer; }
 .chip-label { font-family: var(--font-heading); }
 
-/* ---- Nexus Input ---- */
+/* Question input */
 .nexus-input-wrap { max-width: 600px; margin: 0 auto 1.5rem; position: relative; }
 .nexus-input {
   width: 100%; padding: 18px 24px;
@@ -563,10 +563,10 @@ h2, h3 {
   box-shadow: 0 0 24px rgba(230, 36, 41, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.7); 
 }
 
-/* ---- Home ---- */
+/* Home */
 .home-page { text-align: center; padding-top: 6vh; }
 
-/* ---- Analysis ---- */
+/* Analysis */
 .analysis-page { padding-top: 2rem; }
 .analysis-header { margin-bottom: 2rem; }
 .analysis-label {
@@ -624,7 +624,7 @@ h2, h3 {
 }
 .branch-card .branch-strategy { color: var(--mist); font-size: .82rem; margin-top: 4px; }
 
-/* ---- Sliders (Marvel Red Thumb & Glow) ---- */
+/* Sliders */
 .slider-section { margin: 2rem 0; }
 .slider-section-title {
   font-size: 1.05rem; margin-bottom: 18px; color: var(--star-white);
@@ -674,7 +674,7 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* ---- Multiverse ---- */
+/* Timelines page */
 .multiverse-page { text-align: center; }
 .multiverse-container {
   max-width: 840px; margin: 2rem auto;
@@ -709,7 +709,7 @@ input[type="range"]::-moz-range-thumb {
 .mv-branch-desc { font-size: .84rem; color: var(--mist); line-height: 1.5; }
 .hint-text { font-size: .82rem; color: var(--mist); margin: 1rem 0; }
 
-/* ---- Simulation Dashboard ---- */
+/* Simulation Dashboard */
 .simulate-page { padding-top: 1.5rem; }
 .simulate-title {
   font-family: var(--font-heading); font-size: 1.6rem; font-weight: 600;
@@ -802,7 +802,7 @@ input[type="range"]::-moz-range-thumb {
 
 .simulate-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
-/* ---- Compare ---- */
+/* Compare */
 .compare-page { padding-top: 2rem; }
 .priorities-section { margin: 2rem 0; }
 .priorities-title { font-size: 1.05rem; margin-bottom: 16px; color: #FFFFFF; }
@@ -926,7 +926,7 @@ input[type="range"]::-moz-range-thumb {
 
 .compare-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 2rem; }
 
-/* ---- How It Works (Rectified Architecture) ---- */
+/* How it works */
 .how-page {
   text-align: center;
   padding-top: 1rem;
@@ -1044,7 +1044,7 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(230, 36, 41, 0.25);
 }
 
-/* Marvel HUD Corner Accents */
+/* Corner accents */
 .pipeline-step::before, .pipeline-step::after {
   content: '';
   position: absolute;
@@ -1062,7 +1062,7 @@ input[type="range"]::-moz-range-thumb {
   border-left: none; border-top: none;
 }
 
-/* Step 06 - Final Verdict Special Glow */
+/* Final step highlight */
 .pipeline-step.step-final {
   border-color: rgba(56, 225, 255, 0.5);
   background: linear-gradient(160deg, #131A2B 0%, #0B101D 100%);
@@ -1273,7 +1273,7 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: 0.1em;
 }
 
-/* ---- Model ---- */
+/* Model */
 .model-page { max-width: 740px; }
 .model-body { font-size: 1rem; color: var(--mist); margin-bottom: 2rem; line-height: 1.75; }
 .assumptions-list { margin-bottom: 2rem; }
@@ -1293,11 +1293,11 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 0 20px rgba(230, 36, 41, 0.2);
 }
 
-/* ---- About ---- */
+/* About */
 .about-page { max-width: 640px; padding-top: 6rem; }
 .about-body { font-size: 1.1rem; line-height: 1.85; margin-bottom: 1.2rem; }
 
-/* ---- Drawer ---- */
+/* Drawer */
 .drawer { display: none; position: fixed; inset: 0; z-index: 200; }
 .drawer.open { display: block; }
 .drawer-backdrop {
@@ -1333,7 +1333,7 @@ input[type="range"]::-moz-range-thumb {
 .drawer-body { margin-bottom: 20px; }
 .drawer-footer { font-size: .78rem; color: var(--mist); font-style: italic; }
 
-/* ---- Demo Banner ---- */
+/* Demo Banner */
 .demo-banner {
   position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
   background: linear-gradient(135deg, #FF3340, #E62429);
@@ -1347,9 +1347,7 @@ input[type="range"]::-moz-range-thumb {
 }
 .demo-banner[hidden] { display: none; }
 
-/* ---- Global Footer: see end of file ---- */
-
-/* ---- Screen Reader Only ---- */
+/* Screen Reader Only */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1412,7 +1410,7 @@ input[type="range"]::-moz-range-thumb {
   will-change: transform;
 }
 
-/* Cinematic Flashcard Design */
+/* Intro cards */
 .cinematic-card {
   position: absolute;
   width: clamp(240px, 28vw, 380px);
@@ -1482,12 +1480,12 @@ input[type="range"]::-moz-range-thumb {
   z-index: 10;
 }
 
-/* Secondary Triad Cards */
+/* Secondary intro cards */
 .triad-card-0 { left: 12%; top: 28%; border-left: 3px solid #E62429; }
 .triad-card-1 { right: 12%; top: 38%; border-right: 3px solid #38E1FF; }
 .triad-card-2 { left: 28%; top: 58%; border-left: 3px solid #A78BFA; }
 
-/* Marvel-style Silhouette Letters (W-H-A-T-I-F) */
+/* Intro letters W-H-A-T-I-F */
 .intro-letters-wrap {
   position: absolute;
   left: 50%; top: 50%;
@@ -1628,7 +1626,7 @@ input[type="range"]::-moz-range-thumb {
   bottom: 45%;
 }
 
-/* Watcher eye emblem */
+/* Eye emblem under the intro logo */
 .intro-eye {
   position: relative;
   z-index: 22;
@@ -1717,8 +1715,6 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 0 20px rgba(242, 184, 75, 0.6);
 }
 
-
-
 /* Replay button */
 .intro-replay {
   position: fixed; bottom: 32px; right: 32px;
@@ -1748,7 +1744,7 @@ input[type="range"]::-moz-range-thumb {
   pointer-events: none;
 }
 
-/* ---- Animations ---- */
+/* Animations */
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 10px rgba(230, 36, 41, 0.4); }
   50% { box-shadow: 0 0 25px rgba(230, 36, 41, 0.85); }
@@ -1794,7 +1790,7 @@ input[type="range"]::-moz-range-thumb {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---- Reduced Motion ---- */
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -1804,7 +1800,7 @@ input[type="range"]::-moz-range-thumb {
   .intro-card { transform: none !important; }
 }
 
-/* ---- Responsive ---- */
+/* Responsive */
 @media (max-width: 900px) {
   .analysis-columns { grid-template-columns: 1fr; }
   .dashboard-grid { grid-template-columns: 1fr; }
@@ -1831,7 +1827,7 @@ input[type="range"]::-moz-range-thumb {
   .disclosure-pill { width: 100%; justify-content: center; }
 }
 
-/* ---- Print ---- */
+/* Print */
 @media print {
   body { background: white; color: black; }
   body::before { display: none; }
@@ -2372,7 +2368,7 @@ input[type="range"]::-moz-range-thumb {
   margin-top: 10px;
 }
 
-/* Hardware Terminal Recognition Box */
+/* History: storage notice box */
 .system-recognition-box {
   background: #0D101C;
   border: 1.5px solid rgba(230, 36, 41, 0.3);

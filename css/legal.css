@@ -1,7 +1,4 @@
-/* =========================================================
-   legal.css — Privacy Policy & AI Disclaimer page styles
-   Clean, readable document layout using WhatIf identity
-   ========================================================= */
+/* Layout for the privacy notice and the simulation disclaimer. */
 
 /* Legal pages use Inter for clean, comfortable readability and Oswald for headings */
 .legal-page {
@@ -18,7 +15,7 @@
   display: none;
 }
 
-/* ---- Header ---- */
+/* Header */
 .legal-header {
   display: flex;
   align-items: center;
@@ -58,14 +55,14 @@
   text-transform: uppercase;
 }
 
-/* ---- Main layout ---- */
+/* Main layout */
 .legal-main {
   max-width: 760px;
   margin: 0 auto;
   padding: 50px 28px 100px;
 }
 
-/* ---- Article ---- */
+/* Article */
 .legal-article {
   /* Clean document formatting */
 }
@@ -94,7 +91,7 @@
   letter-spacing: 0.04em;
 }
 
-/* ---- Sections ---- */
+/* Sections */
 .legal-section {
   margin-bottom: 44px;
 }
@@ -189,7 +186,7 @@
   color: #94A3B8;
 }
 
-/* ---- Footer ---- */
+/* Footer */
 .legal-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding: 24px 40px;
