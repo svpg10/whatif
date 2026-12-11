@@ -223,8 +223,27 @@ body[data-ui-page] #nexus-cursor-canvas { z-index: 0 !important; }
 
 /* Shared controls: visible slider track, 44px tap targets, calmer menu button. */
 input[type="range"] { background: rgba(226, 232, 240, 0.18); }
-.nav-hamburger-btn { width: 44px !important; min-width: 44px !important; height: 44px !important; box-shadow: none !important; }
-.nav-hamburger-btn:hover { transform: none !important; box-shadow: none !important; }
+/* Menu button and drawer (moved here from an inline style block in index.html). */
+#navbar .nav-hamburger-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; min-width: 44px; height: 44px; padding: 0;
+  background: rgba(255, 255, 255, 0.05); border: 1.5px solid rgba(255, 43, 52, 0.45); border-radius: 8px;
+  cursor: pointer; box-shadow: none; transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+#navbar .nav-hamburger-btn:hover { background: rgba(255, 43, 52, 0.22); border-color: #E62429; box-shadow: none; transform: none; }
+#navbar .hamburger-icon-svg { display: block; width: 22px; height: 16px; pointer-events: none; }
+#navbar .hamburger-icon-svg rect { fill: #FFFFFF; transition: fill 0.2s ease; }
+#navbar .nav-hamburger-btn:hover .hamburger-icon-svg rect { fill: #FF4D55; }
+#nav-drawer.nav-drawer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 999999; }
+#nav-drawer[hidden] { display: none; }
+#nav-drawer .nav-drawer-backdrop { position: absolute; inset: 0; background: rgba(5, 6, 15, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+#nav-drawer .nav-drawer-panel {
+  position: absolute; top: 0; left: 0; bottom: 0; width: min(440px, 92vw); height: 100%;
+  background: #090B14; border-right: 1px solid rgba(226, 232, 240, 0.13); box-shadow: 20px 0 60px rgba(0, 0, 0, 0.9);
+  padding: 24px; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column;
+  transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#nav-drawer.open .nav-drawer-panel { transform: translateX(0); }
 .footer-link, .legal-footer-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
 .nav-active-pill { text-transform: none; letter-spacing: normal; }
 
