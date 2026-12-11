@@ -129,7 +129,7 @@
    * @param {number} startOffset How many seconds into the animation we are
    *                                (used to seek into the WAV so audio stays in sync).
    */
-  function startMarvelSoundtrack(startOffset = 0) {
+  function startSoundtrack(startOffset = 0) {
     const ctx = getAudioCtx();
     if (!ctx || !bgmAudioBuffer) return;
 
@@ -823,7 +823,7 @@
     preloadBGM().then(() => {
       mainTimeline = buildTimeline();
       mainTimeline.play();
-      startMarvelSoundtrack(0);
+      startSoundtrack(0);
     });
   }
 
@@ -872,7 +872,7 @@
       // If BGM buffer is ready, start playing from current timeline position
       if (bgmAudioBuffer && (!bgmSource || ctx.state === 'running')) {
         const currentTimelineTime = mainTimeline ? mainTimeline.time() : 0;
-        startMarvelSoundtrack(currentTimelineTime);
+        startSoundtrack(currentTimelineTime);
         audioUnlocked = true;
         // Remove all listeners once audio is confirmed playing
         ['pointerdown', 'touchstart', 'click', 'keydown', 'mousedown'].forEach((evt) => {
@@ -885,7 +885,7 @@
           const ct = getAudioCtx();
           if (ct && ct.state === 'suspended') ct.resume().catch(() => {});
           const currentTimelineTime = mainTimeline ? mainTimeline.time() : 0;
-          startMarvelSoundtrack(currentTimelineTime);
+          startSoundtrack(currentTimelineTime);
           audioUnlocked = true;
           ['pointerdown', 'touchstart', 'click', 'keydown', 'mousedown'].forEach((evt) => {
             window.removeEventListener(evt, unlockAudio);
