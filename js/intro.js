@@ -127,11 +127,8 @@
       .then((arrayBuffer) => ctx.decodeAudioData(arrayBuffer))
       .then((decodedBuffer) => {
         bgmAudioBuffer = decodedBuffer;
-        console.log('[WHATIF] Avengers BGM loaded:', decodedBuffer.duration.toFixed(1) + 's');
       })
-      .catch((err) => {
-        console.warn('[WHATIF] Could not load Avengers BGM:', err);
-      });
+      .catch(() => {}); // the intro plays silently if the music cannot load
   }
 
   /**

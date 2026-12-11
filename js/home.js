@@ -12,11 +12,6 @@
         activeBranch: 'A'
     };
     
-    // Stub for navigate
-    window.WhatIf.navigate = window.WhatIf.navigate || function(page) {
-        console.log('Navigating to', page);
-    };
-
     const PRESETS = {
         hormuz: "India responds to a 30-day oil-chokepoint disruption",
         ev: "A city scales its EV charging network to 500 stations",

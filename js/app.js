@@ -35,7 +35,6 @@ window.WhatIf.navigate = function(pageName, options = {}) {
 
   const targetPage = document.getElementById(`page-${pageName}`);
   if (!targetPage) {
-    console.warn(`[Router] Page #page-${pageName} not found, defaulting to home.`);
     pageName = 'home';
   }
 
@@ -126,7 +125,7 @@ window.WhatIf.Drawer = {
     if (this._isOpen) return;
     var drawer = document.getElementById('nav-drawer');
     var toggleBtn = document.getElementById('nav-menu-toggle');
-    if (!drawer) { console.warn('[Drawer] #nav-drawer not found'); return; }
+    if (!drawer) return;
 
 
     this._isOpen = true;

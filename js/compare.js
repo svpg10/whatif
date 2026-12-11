@@ -60,7 +60,6 @@ window.WhatIf.Compare = {
   },
 
   recalculate() {
-    const t0 = performance.now();
     const state = window.WhatIf.state;
     const results = state.simulationResults;
     if (!results || !results.branches) return;
@@ -96,11 +95,6 @@ window.WhatIf.Compare = {
     this.updateTable(scores, winner, results);
     this.updateVerdict(winner, maxScore, results);
     this.updateDetails(results);
-
-    const t1 = performance.now();
-    if (t1 - t0 > 100) {
-      console.warn(`Re-ranking calculation took ${(t1 - t0).toFixed(2)}ms`);
-    }
   },
 
   updateTable(scores, winner, results) {
