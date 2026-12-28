@@ -1,27 +1,24 @@
+<div align="center">
+
 # WhatIf
 
 **A decision simulator: describe one choice, follow three possible timelines, and compare the trade-offs.**
 
-Start from a built-in example or ask your own question. WhatIf lays out who is affected, offers three strategies, lets you change the assumptions, and ranks the outcomes against what matters to you.
+<p><a href="https://whatif-red.vercel.app"><img src="https://img.shields.io/badge/Live_demo-2563eb?style=for-the-badge" alt="Live demo"></a></p>
+
+<p><img src="https://img.shields.io/badge/JavaScript-1f2937?style=flat-square" alt="JavaScript"> <img src="https://img.shields.io/badge/Node.js-1f2937?style=flat-square" alt="Node.js"> <img src="https://img.shields.io/badge/Gemini_API-1f2937?style=flat-square" alt="Gemini API"></p>
 
 [![Checks](https://github.com/svpg10/whatif/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/svpg10/whatif/actions/workflows/checks.yml)
-![Node.js 22.9 or newer](https://img.shields.io/badge/Node.js-%E2%89%A522.9-43853d)
-![No npm dependencies](https://img.shields.io/badge/npm_dependencies-0-38e1ff)
+
+<p><a href="#why-it-exists">Why it exists</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#quick-start">Quick start</a> · <a href="#status-and-limits">Status and limits</a> · <a href="#contributing">Contributing</a></p>
+
+</div>
+
+<p align="center"><img src="docs/images/workspace.png" alt="WhatIf decision workspace" width="100%"></p>
+
+Start from a built-in example or ask your own question. WhatIf lays out who is affected, offers three strategies, lets you change the assumptions, and ranks the outcomes against what matters to you.
 
 > **Not a forecast.** AI writes custom scenarios; explicit equations run the simulation. The results are illustrative models for thinking through trade-offs, not predictions, probabilities or professional advice.
-
-![WhatIf decision workspace](docs/images/workspace.png)
-
-## Contents
-
-- [Why it exists](#why-it-exists)
-- [What you can do](#what-you-can-do)
-- [Quick start](#quick-start)
-- [How the results stay honest](#how-the-results-stay-honest)
-- [Project structure](#project-structure)
-- [Status and limits](#status-and-limits)
-- [Contributing](#contributing)
-- [License](#license)
 
 ## Why it exists
 
@@ -60,6 +57,9 @@ On Windows PowerShell, use `npm.cmd start` if `npm` is blocked.
 
 ## How the results stay honest
 
+<details>
+<summary>Show details</summary>
+
 - Built-in examples use explicit, readable heuristics in [`js/engine.js`](js/engine.js). They are teaching models, not calibrated forecasts.
 - Custom questions get AI-written strategies and baseline scores; the same deterministic engine then applies your controls. Same inputs, same result.
 - The ranking formula is published: a weighted average of four scores using your priority weights.
@@ -68,7 +68,12 @@ On Windows PowerShell, use `npm.cmd start` if `npm` is blocked.
 
 The full method is in [`docs/MODEL.md`](docs/MODEL.md).
 
+</details>
+
 ## Project structure
+
+<details>
+<summary>Show details</summary>
 
 ```
 index.html        app shell and hash routes
@@ -84,6 +89,8 @@ docs/             model, architecture, deployment and setup guides
 Built with plain JavaScript, Canvas and SVG, GSAP for the intro, and Node's built-in HTTP server. No framework, no database, no tracking.
 
 More detail: [architecture](docs/ARCHITECTURE.md), [deployment and configuration](docs/DEPLOYMENT.md), [Gemini on Vercel](docs/GEMINI-SETUP.md), [security](SECURITY.md).
+
+</details>
 
 ## Status and limits
 
@@ -102,3 +109,9 @@ Bug reports and clearer wording are the most useful contributions. See [CONTRIBU
 All rights reserved. This repository does not grant an open-source licence. Read the [privacy notice](privacy.html) and [simulation disclaimer](ai-disclaimer.html) before using custom questions.
 
 Made by [SVPG](https://github.com/svpg10).
+
+---
+
+<div align="center">
+<sub>Built by <a href="https://github.com/svpg10">SVPG</a> · <a href="https://svpg.vercel.app">Portfolio</a> · <a href="https://www.linkedin.com/in/svpg-vlsi">LinkedIn</a></sub>
+</div>
